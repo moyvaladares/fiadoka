@@ -1,52 +1,1307 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fiadoka — MOY EMPREENDIMENTOS LTDA · Fiadoka</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiadoka — Recebíveis e Fiado</title>
+<meta name="description" id="metaDesc" content="Controle de recebíveis de vendas, fiado e empréstimos: parcelas e juros. A caderneta de fiado no seu celular.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--verde:#0A5C33;--verde-esc:#07401F;--dourado:#E9A820;--texto:#1c2420;--suave:#5c6a62}
-*{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--texto);background:#fbfaf7;line-height:1.65}
-header{background:linear-gradient(135deg,var(--verde),var(--verde-esc));color:#fff;padding:28px 20px}
-header .wrap{max-width:760px;margin:0 auto}
-header .marca{font-size:26px;font-weight:800;letter-spacing:.3px}
-header .marca span{color:var(--dourado)}
-header .sub{opacity:.92;font-size:14px;margin-top:2px}
-main{max-width:760px;margin:0 auto;padding:28px 20px 56px}
-h1{color:var(--verde);font-size:28px;line-height:1.25;margin:6px 0 4px}
-h2{color:var(--verde);font-size:19px;margin:28px 0 6px}
-p,li{font-size:16px}
-.updated{color:var(--suave);font-size:14px;margin-top:0}
-a{color:var(--verde);font-weight:600}
-.back{display:inline-block;margin-bottom:10px;font-size:14px;text-decoration:none}
-ul{padding-left:22px}
-.cards{display:grid;gap:12px;margin-top:18px}
-.card{display:block;background:#fff;border:1px solid #e6e1d4;border-left:5px solid var(--dourado);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--texto)}
-.card strong{color:var(--verde);display:block;font-size:17px}
-.card small{color:var(--suave)}
-footer{max-width:760px;margin:0 auto;padding:0 20px 40px;color:var(--suave);font-size:13px}
+:root{
+  color-scheme: light;
+  --green:#0A5C33;
+  --green-deep:#063D21;
+  --green-soft:#E7F2EA;
+  --green-mid:#127347;
+  --gold:#E9A820;
+  --bg:#F7FAF7;
+  --surface:#FFFFFF;
+  --ink:#14231A;
+  --ink-2:#43544A;
+  --line:#DCE7DE;
+  --shadow:0 18px 44px rgba(6,61,33,.14);
+  --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg:#0B140E;
+    --surface:#12211A;
+    --ink:#EDF4EE;
+    --ink-2:#A9BCAE;
+    --line:#24402F;
+    --green-soft:#173527;
+    --shadow:0 18px 44px rgba(0,0,0,.45);
+  }
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Public Sans",system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+}
+h1,h2,h3,.display{font-family:"Sora",sans-serif;letter-spacing:-.01em}
+img{max-width:100%;display:block}
+a{color:var(--green-mid)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ---------- Topo ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+.brand img{width:44px;height:44px;border-radius:11px}
+.brand .bname{font-family:"Sora",sans-serif;font-weight:800;font-size:1.3rem;line-height:1}
+.brand .bsub{font-size:.72rem;color:var(--ink-2);font-weight:600}
+nav.main{margin-left:auto;display:flex;align-items:center;gap:4px}
+nav.main .btn-play{margin-left:12px}
+nav.main a{
+  color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;
+  padding:10px 12px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center;
+}
+nav.main a:hover{background:var(--green-soft)}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:"Sora",sans-serif;font-weight:700;text-decoration:none;
+  border-radius:14px;padding:13px 20px;font-size:1rem;min-height:52px;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.btn:active{transform:scale(.98)}
+.btn-play{background:var(--green);color:#fff;box-shadow:0 10px 24px rgba(10,92,51,.3)}
+.btn-play:hover{background:var(--green-mid)}
+.btn-play svg{flex:none}
+/* botão do topo: texto e ícone brancos (nav.main a não pode apagar) */
+nav.main a.btn-play{color:#fff}
+nav.main a.btn-play:hover{background:var(--green-mid);color:#fff}
+.btn-ghost{
+  background:var(--surface);color:var(--ink-2);border:1.5px solid var(--line);
+  opacity:.75;cursor:default;
+}
+.btn-small{padding:9px 16px;min-height:44px;font-size:.9rem;border-radius:11px}
+.langsel-wrap{display:flex;align-items:center;gap:6px;margin-left:6px}
+.langsel-wrap svg{color:var(--ink-2);flex:none}
+select.langsel{
+  appearance:none;-webkit-appearance:none;
+  font:inherit;font-weight:700;font-size:.88rem;color:var(--ink);
+  background-color:var(--surface);
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="%237A8A7E" stroke-width="3.2" stroke-linecap="round"><path d="m5 9 7 7 7-7"/></svg>');
+  background-repeat:no-repeat;background-position:right 10px center;
+  border:1.5px solid var(--line);border-radius:11px;
+  padding:9px 30px 9px 12px;min-height:44px;cursor:pointer;max-width:118px;
+}
+select.langsel:focus-visible{outline:2px solid var(--green-mid);outline-offset:2px}
+@media (max-width:760px){
+  nav.main a:not(.keep){display:none}
+  .brand .bsub{display:none}
+}
+@media (max-width:430px){
+  .brand .bname{display:none}
+  .langsel-wrap svg{display:none}
+}
+@media (max-width:480px){
+  .topbar{gap:8px}
+  .langsel-wrap{margin-left:0}
+  select.langsel{max-width:104px;padding-right:26px;background-position:right 8px center}
+  .topbar .btn-small{padding:9px 12px;font-size:.85rem;gap:7px}
+  nav.main .btn-play{margin-left:8px}
+}
+
+/* ---------- Hero ---------- */
+.hero{padding:56px 0 30px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.4rem);font-weight:800;line-height:1.08}
+.hero h1 .gold{color:var(--gold)}
+.hero .official{
+  margin-top:16px;font-size:clamp(1.05rem,2.4vw,1.3rem);font-weight:600;color:var(--green);
+}
+@media (prefers-color-scheme: dark){.hero .official{color:#7FC79B}}
+.hero .support{margin-top:14px;font-size:1.05rem;color:var(--ink-2);max-width:34rem}
+.hero .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.moy-seal{
+  display:inline-flex;align-items:center;gap:9px;margin-top:26px;
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:8px 16px 8px 10px;font-size:.86rem;font-weight:600;color:var(--ink-2);
+}
+.moy-seal .dot{
+  width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Sora",sans-serif;font-weight:800;font-size:.62rem;flex:none;
+}
+.moy-seal strong{color:var(--ink)}
+
+/* ---------- Celular mockup ---------- */
+.phone-stage{display:flex;justify-content:center}
+.phone{
+  width:min(320px,86vw);aspect-ratio:320/640;
+  background:#0d0d0f;border-radius:44px;padding:11px;
+  box-shadow:var(--shadow);position:relative;flex:none;
+}
+.phone::before{
+  content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);
+  width:96px;height:22px;background:#0d0d0f;border-radius:0 0 14px 14px;z-index:3;
+}
+.screen{
+  background:#F2F6F0;border-radius:34px;height:100%;overflow:hidden;
+  display:flex;flex-direction:column;color:#14231A;font-size:13px;position:relative;
+}
+.scr-head{
+  background:#0A5C33;color:#fff;padding:30px 16px 14px;
+  display:flex;align-items:center;gap:9px;
+}
+.scr-head img{width:30px;height:30px;border-radius:8px}
+.scr-head .t{font-family:"Sora",sans-serif;font-weight:700;font-size:.95rem;line-height:1.1}
+.scr-head .s{font-size:.66rem;opacity:.85}
+.scr-body{padding:14px 14px 10px;display:flex;flex-direction:column;gap:10px;flex:1;overflow:hidden}
+.big-card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 10px rgba(6,61,33,.07)}
+.big-card .lbl{font-size:.68rem;font-weight:700;color:#6B7D70;text-transform:uppercase;letter-spacing:.05em}
+.big-card .val{font-family:"Sora",sans-serif;font-weight:800;font-size:1.45rem;color:#0A5C33}
+.mini-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{background:#fff;border-radius:14px;padding:11px 12px;box-shadow:0 2px 10px rgba(6,61,33,.07)}
+.mini .lbl{font-size:.64rem;font-weight:700;color:#6B7D70;text-transform:uppercase;letter-spacing:.04em}
+.mini .val{font-family:"Sora",sans-serif;font-weight:700;font-size:1rem;margin-top:2px}
+.mini.warn .val{color:#C0392B}
+.mini.today .val{color:#B57E0B}
+.parcel{
+  background:#fff;border-radius:14px;padding:11px 12px;display:flex;align-items:center;gap:10px;
+  box-shadow:0 2px 10px rgba(6,61,33,.07);
+}
+.parcel .avatar{
+  width:34px;height:34px;border-radius:50%;background:#E7F2EA;color:#0A5C33;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;flex:none;
+}
+.parcel .who{flex:1;min-width:0}
+.parcel .who b{display:block;font-size:.8rem;line-height:1.25;overflow-wrap:break-word}
+.parcel .who span{font-size:.68rem;color:#6B7D70}
+.parcel .amt{font-family:"Sora",sans-serif;font-weight:700;font-size:.85rem;text-align:right;flex:none}
+.parcel .amt span{display:block;font-size:.62rem;font-weight:600}
+.tag-late{color:#C0392B}.tag-today{color:#B57E0B}.tag-ok{color:#127347}
+.scr-tabs{
+  display:flex;border-top:1px solid #E1EAE2;background:#fff;padding:8px 4px 14px;
+}
+.scr-tabs div{flex:1;text-align:center;font-size:.6rem;font-weight:600;color:#8AA08F}
+.scr-tabs div.on{color:#0A5C33}
+.scr-tabs svg{display:block;margin:0 auto 2px}
+.fab{
+  position:absolute;right:16px;bottom:64px;width:46px;height:46px;border-radius:50%;
+  background:#0A5C33;color:#fff;font-size:1.5rem;line-height:1;border:none;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(10,92,51,.35);
+}
+
+/* telas internas das abas */
+.field{background:#fff;border:1.5px solid #E1EAE2;border-radius:12px;padding:10px 12px}
+.field .fl{font-size:.62rem;font-weight:700;color:#6B7D70;text-transform:uppercase;letter-spacing:.04em}
+.field .fv{font-weight:700;font-size:.9rem;margin-top:1px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1.5px solid #CFE0D2;border-radius:999px;padding:6px 11px;font-size:.72rem;font-weight:700;color:#43544A;background:#fff}
+.chip.on{background:#0A5C33;border-color:#0A5C33;color:#fff}
+.cta-in{background:#0A5C33;color:#fff;text-align:center;font-family:"Sora",sans-serif;font-weight:700;border-radius:13px;padding:12px;font-size:.9rem}
+.cal-head{font-family:"Sora",sans-serif;font-weight:700;font-size:.95rem;text-align:center}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-grid span{font-size:.7rem;padding:5px 0;border-radius:8px;color:#43544A}
+.cal-grid span.dow{font-weight:800;color:#6B7D70;font-size:.6rem}
+.cal-grid span.due{background:#FBEAE7;color:#C0392B;font-weight:800}
+.cal-grid span.due2{background:#FBF0D3;color:#8a5f06;font-weight:800}
+.cal-grid span.today{background:#0A5C33;color:#fff;font-weight:800}
+.bar-row{display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:600}
+.bar-row .nm{width:64px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{flex:1;background:#E7EFE8;border-radius:99px;height:9px;overflow:hidden}
+.bar-fill{height:100%;background:#0A5C33;border-radius:99px}
+.bar-fill.gold{background:#E9A820}
+.legend-note{font-size:.68rem;color:#6B7D70}
+
+/* ---------- Seções ---------- */
+section{padding:58px 0}
+.sec-head{max-width:640px;margin-bottom:30px}
+.sec-head h2{font-size:clamp(1.6rem,3.6vw,2.2rem);font-weight:800;line-height:1.15}
+.sec-head p{margin-top:10px;color:var(--ink-2);font-size:1.02rem}
+
+/* vídeo */
+.video-band{background:var(--green-deep);color:#fff;border-radius:28px;padding:34px clamp(18px,4vw,44px)}
+.video-band .sub{color:#BFDCC9;margin-top:8px;max-width:36rem}
+.video-player{
+  margin:26px auto 0;width:min(320px,82vw);aspect-ratio:9/16;position:relative;
+  border-radius:22px;overflow:hidden;background:#000;
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 22px 48px rgba(0,0,0,.4);
+}
+.video-player video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vf-badge{
+  position:absolute;top:12px;left:12px;z-index:2;pointer-events:none;
+  background:rgba(6,61,33,.78);border:1px solid rgba(255,255,255,.3);color:#fff;
+  font-size:.76rem;font-weight:700;padding:5px 12px;border-radius:999px;letter-spacing:.02em;
+}
+.video-cap{margin-top:16px;text-align:center;color:#BFDCC9;font-size:.92rem}
+
+/* abas */
+.tabs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+@media (max-width:1020px){.tabs-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.tabs-grid{grid-template-columns:1fr}}
+.tab-item{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.tab-item .phone{width:min(248px,78vw)}
+.tab-item h3{font-size:1.05rem;font-weight:700}
+.tab-item p{color:var(--ink-2);font-size:.92rem;max-width:17rem}
+
+/* recursos */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.feat-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.feat-grid{grid-template-columns:1fr}}
+.feat{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;
+}
+.feat .ic{
+  width:46px;height:46px;border-radius:13px;background:var(--green-soft);
+  display:flex;align-items:center;justify-content:center;margin-bottom:14px;
+}
+.feat h3{font-size:1.02rem;font-weight:700;margin-bottom:6px}
+.feat p{color:var(--ink-2);font-size:.93rem}
+
+/* planos */
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+@media (max-width:900px){.plans-grid{grid-template-columns:1fr;max-width:480px}}
+.plan{
+  background:var(--surface);border:1.5px solid var(--line);border-radius:24px;
+  padding:28px 24px;display:flex;flex-direction:column;
+}
+.plan.featured{border-color:var(--green);box-shadow:var(--shadow);position:relative}
+.plan .badge{
+  position:absolute;top:-14px;left:24px;background:var(--gold);color:#231a02;
+  font-family:"Sora",sans-serif;font-weight:800;font-size:.74rem;
+  padding:5px 13px;border-radius:999px;letter-spacing:.02em;
+}
+.plan h3{font-size:1.15rem;font-weight:700}
+.plan .price{font-family:"Sora",sans-serif;margin:12px 0 4px}
+.plan .price .v{font-size:2rem;font-weight:800}
+.plan .price .per{color:var(--ink-2);font-weight:600;font-size:.92rem}
+.plan .desc{color:var(--ink-2);font-size:.93rem;margin-bottom:18px}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:.94rem}
+.plan ul li{display:flex;gap:9px;align-items:flex-start}
+.plan ul li svg{flex:none;margin-top:3px}
+.plans-note{margin-top:18px;color:var(--ink-2);font-size:.9rem;text-align:center}
+
+/* faq */
+.faq-list{max-width:760px;display:flex;flex-direction:column;gap:10px}
+details.faq{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:0 20px;
+}
+details.faq summary{
+  cursor:pointer;font-family:"Sora",sans-serif;font-weight:700;font-size:1rem;
+  padding:18px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;
+  min-height:56px;
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary .chev{transition:transform .2s;flex:none;color:var(--green)}
+details.faq[open] summary .chev{transform:rotate(180deg)}
+details.faq .ans{padding:0 0 18px;color:var(--ink-2);font-size:.96rem;max-width:44rem}
+
+/* rodapé */
+footer{background:var(--green-deep);color:#D7E9DC;margin-top:20px}
+.foot{padding-top:44px;padding-bottom:30px}
+.foot-grid{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-start}
+.foot .brand{color:#fff}
+.foot .brand .bsub{color:#A9CBB4}
+.foot nav{display:flex;flex-direction:column;gap:6px}
+.foot nav a{color:#D7E9DC;text-decoration:none;font-weight:600;padding:6px 0;min-height:36px;display:inline-flex;align-items:center}
+.foot nav a:hover{color:#fff;text-decoration:underline}
+.foot .dev{
+  margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.16);
+  font-size:.88rem;color:#A9CBB4;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;
+}
+.foot .dev strong{color:#fff}
+@media (max-width:640px){
+  .foot-grid{flex-direction:column;gap:24px}
+  .foot nav{flex-direction:row;flex-wrap:wrap;gap:4px 22px}
+}
+
+/* páginas internas (privacidade / termos) */
+.page-view{display:none;padding:44px 0 60px}
+.page-view.active{display:block}
+.page-view .doc{max-width:760px}
+.page-view h1{font-size:clamp(1.7rem,4vw,2.3rem);font-weight:800;margin-bottom:8px}
+.page-view .updated{color:var(--ink-2);font-size:.9rem;margin-bottom:28px}
+.page-view h2{font-size:1.15rem;font-weight:700;margin:26px 0 8px}
+.page-view p,.page-view li{color:var(--ink-2);font-size:.98rem}
+.page-view ul{padding-left:20px;display:flex;flex-direction:column;gap:5px}
+.back-link{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;padding:10px 0;min-height:44px}
+body.view-doc .home-view{display:none}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="marca">Fiadoka<span>.</span></div><div class="sub">MOY EMPREENDIMENTOS LTDA</div></div></header>
-<main>
 
-<h1>Fiadoka — Recebíveis e Fiado</h1>
-<p class="updated">Um aplicativo da <strong>MOY EMPREENDIMENTOS LTDA</strong> — controle pessoal de vendas a prazo, fiado e empréstimos, com os dados no seu próprio aparelho.</p>
-<div class="cards">
-<a class="card" href="privacidade.html"><strong>Política de Privacidade</strong><small>Português (Brasil)</small></a>
-<a class="card" href="termos.html"><strong>Termos de Uso</strong><small>Português (Brasil)</small></a>
-<a class="card" href="privacidade-ptpt.html"><strong>Política de Privacidade</strong><small>Português (Portugal)</small></a>
-<a class="card" href="termos-ptpt.html"><strong>Termos de Utilização</strong><small>Português (Portugal)</small></a>
-<a class="card" href="privacidade-es.html"><strong>Política de Privacidad</strong><small>Español</small></a>
-<a class="card" href="termos-es.html"><strong>Términos de Uso</strong><small>Español</small></a>
-<a class="card" href="privacidade-en.html"><strong>Privacy Policy</strong><small>English</small></a>
-<a class="card" href="termos-en.html"><strong>Terms of Use</strong><small>English</small></a>
-</div>
-<p style="margin-top:22px">Contato: <a href="mailto:contato@fiadoka.com">contato@fiadoka.com</a></p>
+<!-- ================= PÁGINA INICIAL ================= -->
+<div class="home-view" id="homeView">
+
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="#topo">
+      <img src="assets/logo-fiadoka.webp" alt="Logo do Fiadoka — caderneta verde com a letra F dourada">
+      <span>
+        <span class="bname">Fiadoka</span><br>
+        <span class="bsub" data-i18n="brandSub">Recebíveis e Fiado</span>
+      </span>
+    </a>
+    <nav class="main" aria-label="Menu principal">
+      <a href="#app" data-i18n="navApp">O app</a>
+      <a href="#como-funciona" data-i18n="navHow">Como funciona</a>
+      <a href="#planos" data-i18n="navPlans">Planos</a>
+      <a href="#ajuda" data-i18n="navHelp">Ajuda</a>
+      <span class="langsel-wrap">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>
+        <select class="langsel" id="langSelect" aria-label="Idioma / Language">
+          <option value="pt-BR">PT-BR</option>
+          <option value="pt-PT">PT-PT</option>
+          <option value="es">ES</option>
+          <option value="en">EN</option>
+        </select>
+      </span>
+      <a class="btn btn-play btn-small keep" href="https://play.google.com/store/apps/details?id=com.moynegociosdigitais.fiadoka" aria-label="Baixar no Google Play">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19c0 .6.7 1 1.2.6l10.4-9.5c.4-.4.4-1 0-1.4L5.2 1.9C4.7 1.5 4 1.9 4 2.5Z" opacity=".95"/><path d="m15.6 12.6 3.4 3.1c.6.5.5 1.4-.2 1.8l-3.9 2.2-3.6-3.3 4.3-3.8Z" fill="#E9A820"/><path d="m15.6 11.4-4.3-3.8 3.6-3.3 3.9 2.2c.7.4.8 1.3.2 1.8l-3.4 3.1Z" fill="#7FC79B"/></svg>
+        Google Play
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 data-i18n-html="heroH1">Fiadoka — <span class="gold">Recebíveis</span> e Fiado</h1>
+        <p class="official" data-i18n="heroOfficial">Controle de recebíveis de vendas, fiado e empréstimos: parcelas e juros.</p>
+        <p class="support" data-i18n-html="heroSupport">A sua caderneta de fiado, agora no celular. Cadastre quem comprou, quem pegou emprestado ou quem contratou seu serviço — e saiba sempre <strong>quem deve, quanto deve e quando vence</strong>. Sem papel, sem conta de cabeça.</p>
+        <div class="cta-row">
+          <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.moynegociosdigitais.fiadoka">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19c0 .6.7 1 1.2.6l10.4-9.5c.4-.4.4-1 0-1.4L5.2 1.9C4.7 1.5 4 1.9 4 2.5Z"/><path d="m15.6 12.6 3.4 3.1c.6.5.5 1.4-.2 1.8l-3.9 2.2-3.6-3.3 4.3-3.8Z" fill="#E9A820"/><path d="m15.6 11.4-4.3-3.8 3.6-3.3 3.9 2.2c.7.4.8 1.3.2 1.8l-3.4 3.1Z" fill="#7FC79B"/></svg>
+            <span data-i18n="downloadPlay">Baixar no Google Play</span>
+          </a>
+          <span class="btn btn-ghost" aria-disabled="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.35-1.97-3.44-2.24-4.18-2.27-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.5.96 1.39 2.1 2.94 3.6 2.88 1.45-.06 2-.93 3.74-.93s2.24.93 3.77.9c1.56-.02 2.55-1.41 3.5-2.8 1.1-1.61 1.56-3.17 1.58-3.25-.03-.01-3.04-1.17-3.07-4.6ZM14.16 4.06c.8-.97 1.34-2.32 1.19-3.66-1.15.05-2.55.77-3.38 1.74-.74.86-1.39 2.23-1.22 3.55 1.29.1 2.6-.65 3.41-1.63Z"/></svg>
+            <span data-i18n="appStoreSoon">Em breve na App Store</span>
+          </span>
+        </div>
+        <div class="moy-seal">
+          <span class="dot">MOY</span>
+          <span data-i18n-html="moySeal">Um aplicativo da <strong>MOY EMPREENDIMENTOS LTDA</strong></span>
+        </div>
+      </div>
+
+      <div class="phone-stage" aria-hidden="true">
+        <div class="phone">
+          <div class="screen">
+            <div class="scr-head">
+              <img src="assets/logo-fiadoka.webp" alt="">
+              <div>
+                <div class="t">Fiadoka</div>
+                <div class="s" data-i18n="mockHello">Bom dia! Sua caderneta de hoje</div>
+              </div>
+            </div>
+            <div class="scr-body">
+              <div class="big-card">
+                <div class="lbl" data-i18n="lblTotal">Total a receber</div>
+                <div class="val" data-i18n="val6240">R$ 6.240,00</div>
+              </div>
+              <div class="mini-row">
+                <div class="mini today"><div class="lbl" data-i18n="lblDueToday">Vence hoje</div><div class="val" data-i18n="val850">R$ 850,00</div></div>
+                <div class="mini warn"><div class="lbl" data-i18n="lblOverdue">Atrasados</div><div class="val" data-i18n="val440">R$ 440,00</div></div>
+              </div>
+              <div class="parcel">
+                <div class="avatar">C</div>
+                <div class="who"><b data-i18n="itemCarlos">Carlos — Geladeira</b><span data-i18n="inst3of10">Parcela 3 de 10</span></div>
+                <div class="amt"><span data-i18n="amt30629">R$ 306,29</span><span class="tag-late" data-i18n="tagLateF">Atrasada</span></div>
+              </div>
+              <div class="parcel">
+                <div class="avatar">A</div>
+                <div class="who"><b data-i18n="itemAna">Ana — Empréstimo</b><span data-i18n="inst2of6">Parcela 2 de 6</span></div>
+                <div class="amt"><span data-i18n="amt440">R$ 440,00</span><span class="tag-today" data-i18n="tagDueToday">Vence hoje</span></div>
+              </div>
+              <div class="parcel">
+                <div class="avatar">J</div>
+                <div class="who"><b data-i18n="itemJoao">João — Serviço</b><span data-i18n="inst1of3">Parcela 1 de 3</span></div>
+                <div class="amt"><span data-i18n="amt500">R$ 500,00</span><span class="tag-ok" data-i18n="tagOnTime">Em dia</span></div>
+              </div>
+            </div>
+            <button class="fab" tabindex="-1">+</button>
+            <div class="scr-tabs">
+              <div class="on"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg><span data-i18n="tabHome">Início</span></div>
+              <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span data-i18n="tabClients">Clientes</span></div>
+              <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i18n="tabCalendar">Calendário</span></div>
+              <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span data-i18n="tabReports">Relatórios</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VÍDEO / COMO FUNCIONA -->
+  <section id="como-funciona" style="padding-top:26px">
+    <div class="wrap">
+      <div class="video-band">
+        <h2 class="display" style="font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800" data-i18n="videoH2">Veja o Fiadoka funcionando</h2>
+        <p class="sub" data-i18n="videoSub">Um passeio rápido pelo app: cadastrar uma conta, acompanhar as parcelas no calendário e marcar o recebimento.</p>
+        <!-- Vídeo demonstrativo por idioma (9:16): o JS troca src e poster ao trocar o idioma -->
+        <div class="video-player">
+          <span class="vf-badge" data-i18n="videoBadge">Português (Brasil)</span>
+          <video id="demoVideo" controls playsinline preload="metadata" src="assets/video-site-ptbr.mp4" poster="assets/poster-ptbr.jpg" aria-label="Vídeo demonstrativo do Fiadoka"></video>
+        </div>
+        <p class="video-cap" data-i18n="videoCap">Vídeo demonstrativo com narração — o idioma do vídeo acompanha o idioma escolhido no topo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABAS -->
+  <section id="app" style="padding-top:10px">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="tabsH2">As abas do app</h2>
+        <p data-i18n="tabsSub">Tudo o que você fazia na caderneta, organizado em telas simples.</p>
+      </div>
+      <div class="tabs-grid">
+
+        <div class="tab-item">
+          <div class="phone" aria-hidden="true">
+            <div class="screen">
+              <div class="scr-head"><img src="assets/logo-fiadoka.webp" alt=""><div><div class="t" data-i18n="tabHome">Início</div><div class="s" data-i18n="scrSubHome">Resumo do dia</div></div></div>
+              <div class="scr-body">
+                <div class="big-card"><div class="lbl" data-i18n="lblToReceive">A receber</div><div class="val" data-i18n="val6240">R$ 6.240,00</div></div>
+                <div class="mini-row">
+                  <div class="mini today"><div class="lbl" data-i18n="tagTodayS">Hoje</div><div class="val" data-i18n="val850s">R$ 850</div></div>
+                  <div class="mini warn"><div class="lbl" data-i18n="lblOverdue">Atrasados</div><div class="val" data-i18n="val440s">R$ 440</div></div>
+                </div>
+                <div class="parcel"><div class="avatar">A</div><div class="who"><b data-i18n="itemAna">Ana — Empréstimo</b><span data-i18n="inst2of6">Parcela 2 de 6</span></div><div class="amt"><span data-i18n="amt440s">R$ 440</span><span class="tag-today" data-i18n="tagTodayS">Hoje</span></div></div>
+                <div class="parcel"><div class="avatar">C</div><div class="who"><b data-i18n="itemCarlos">Carlos — Geladeira</b><span data-i18n="inst3of10">Parcela 3 de 10</span></div><div class="amt"><span data-i18n="amt306s">R$ 306</span><span class="tag-late" data-i18n="tagLateF">Atrasada</span></div></div>
+              </div>
+              <div class="scr-tabs"><div class="on" data-i18n="tabHome">Início</div><div data-i18n="tabClients">Clientes</div><div data-i18n="tabCalendar">Calendário</div><div data-i18n="tabReports">Relatórios</div></div>
+            </div>
+          </div>
+          <h3 data-i18n="tabHome">Início</h3>
+          <p data-i18n="tabHomeP">O total a receber, o que vence hoje e o que está atrasado — de cara, ao abrir o app.</p>
+        </div>
+
+        <div class="tab-item">
+          <div class="phone" aria-hidden="true">
+            <div class="screen">
+              <div class="scr-head"><img src="assets/logo-fiadoka.webp" alt=""><div><div class="t" data-i18n="scrNewTitle">Nova conta</div><div class="s" data-i18n="scrNewSub">Empréstimo · Venda · Serviço</div></div></div>
+              <div class="scr-body">
+                <div class="field"><div class="fl" data-i18n="lblClient">Cliente</div><div class="fv">Carlos Silva</div></div>
+                <div class="chips"><span class="chip" data-i18n="chipLoan">Empréstimo</span><span class="chip on" data-i18n="chipSale">Venda a prazo</span><span class="chip" data-i18n="chipService">Serviço</span></div>
+                <div class="mini-row">
+                  <div class="field"><div class="fl" data-i18n="lblValue">Valor</div><div class="fv" data-i18n="val3299">R$ 3.299</div></div>
+                  <div class="field"><div class="fl" data-i18n="lblInterest">Juros</div><div class="fv">8%</div></div>
+                </div>
+                <div class="mini-row">
+                  <div class="field"><div class="fl" data-i18n="lblDown">Entrada</div><div class="fv" data-i18n="val500s">R$ 500</div></div>
+                  <div class="field"><div class="fl" data-i18n="lblInst">Parcelas</div><div class="fv">10×</div></div>
+                </div>
+                <div class="big-card"><div class="lbl" data-i18n="lblEachInst">Cada parcela</div><div class="val" style="font-size:1.15rem" data-i18n="amt30629">R$ 306,29</div></div>
+                <div class="cta-in" data-i18n="ctaSave">Salvar conta</div>
+              </div>
+              <div class="scr-tabs"><div data-i18n="tabHome">Início</div><div data-i18n="tabClients">Clientes</div><div data-i18n="tabCalendar">Calendário</div><div data-i18n="tabReports">Relatórios</div></div>
+            </div>
+          </div>
+          <h3 data-i18n="scrNewTitle">Nova conta</h3>
+          <p data-i18n="tabNewP">Cadastre a venda, o fiado ou o empréstimo: o app calcula as parcelas e os vencimentos.</p>
+        </div>
+
+        <div class="tab-item">
+          <div class="phone" aria-hidden="true">
+            <div class="screen">
+              <div class="scr-head"><img src="assets/logo-fiadoka.webp" alt=""><div><div class="t" data-i18n="tabCalendar">Calendário</div><div class="s" data-i18n="scrCalSub">Vencimentos do mês</div></div></div>
+              <div class="scr-body">
+                <div class="cal-head" data-i18n="calMonth">Janeiro de 2027</div>
+                <div class="cal-grid">
+                  <span class="dow" data-i18n="dow0">D</span><span class="dow" data-i18n="dow1">S</span><span class="dow" data-i18n="dow2">T</span><span class="dow" data-i18n="dow3">Q</span><span class="dow" data-i18n="dow4">Q</span><span class="dow" data-i18n="dow5">S</span><span class="dow" data-i18n="dow6">S</span>
+                  <span></span><span></span><span></span><span></span><span></span><span>1</span><span>2</span>
+                  <span>3</span><span>4</span><span class="due2">5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+                  <span class="today">10</span><span>11</span><span>12</span><span class="due">13</span><span>14</span><span>15</span><span>16</span>
+                  <span>17</span><span>18</span><span>19</span><span class="due2">20</span><span>21</span><span>22</span><span>23</span>
+                  <span>24</span><span>25</span><span class="due2">26</span><span>27</span><span>28</span><span>29</span><span>30</span>
+                  <span>31</span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="parcel"><div class="avatar">A</div><div class="who"><b data-i18n="calDay10">Dia 10 — Ana</b><span data-i18n="chipLoan">Empréstimo</span></div><div class="amt"><span data-i18n="amt440s">R$ 440</span><span class="tag-today" data-i18n="tagTodayS">Hoje</span></div></div>
+                <div class="parcel"><div class="avatar">C</div><div class="who"><b data-i18n="calDay13">Dia 13 — Carlos</b><span data-i18n="chipSale">Venda a prazo</span></div><div class="amt"><span data-i18n="amt306s">R$ 306</span><span class="tag-ok" data-i18n="tagUpcoming">A vencer</span></div></div>
+                <p class="legend-note" data-i18n="calLegend">Dias marcados: vencimentos do mês, com atrasados em destaque.</p>
+              </div>
+              <div class="scr-tabs"><div data-i18n="tabHome">Início</div><div data-i18n="tabClients">Clientes</div><div class="on" data-i18n="tabCalendar">Calendário</div><div data-i18n="tabReports">Relatórios</div></div>
+            </div>
+          </div>
+          <h3 data-i18n="tabCalendar">Calendário</h3>
+          <p data-i18n="tabCalP">Todos os vencimentos do mês num relance — nenhum pagamento passa batido.</p>
+        </div>
+
+        <div class="tab-item">
+          <div class="phone" aria-hidden="true">
+            <div class="screen">
+              <div class="scr-head"><img src="assets/logo-fiadoka.webp" alt=""><div><div class="t" data-i18n="tabReports">Relatórios</div><div class="s" data-i18n="scrRepSub">Hoje · Semana · Mês · Período</div></div></div>
+              <div class="scr-body">
+                <div class="mini-row">
+                  <div class="mini"><div class="lbl" data-i18n="lblReceived">Recebido</div><div class="val" style="color:#0A5C33" data-i18n="val2180">R$ 2.180</div></div>
+                  <div class="mini"><div class="lbl" data-i18n="lblToReceive">A receber</div><div class="val" data-i18n="val6240s">R$ 6.240</div></div>
+                </div>
+                <div class="big-card">
+                  <div class="lbl" style="margin-bottom:9px" data-i18n="lblByClient">Por cliente</div>
+                  <div style="display:flex;flex-direction:column;gap:9px">
+                    <div class="bar-row"><span class="nm">Carlos</span><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div><span data-i18n="val3062">R$ 3.062</span></div>
+                    <div class="bar-row"><span class="nm">Ana</span><div class="bar-track"><div class="bar-fill gold" style="width:55%"></div></div><span data-i18n="val2200">R$ 2.200</span></div>
+                    <div class="bar-row"><span class="nm">João</span><div class="bar-track"><div class="bar-fill" style="width:32%"></div></div><span data-i18n="val978">R$ 978</span></div>
+                  </div>
+                </div>
+                <div class="parcel"><div class="avatar">!</div><div class="who"><b data-i18n="repOverdueT">Atrasados no período</b><span data-i18n="repOverdueS">1 cliente · 1 parcela</span></div><div class="amt"><span data-i18n="amt440s">R$ 440</span><span class="tag-late" data-i18n="tagLateS">Atrasado</span></div></div>
+              </div>
+              <div class="scr-tabs"><div data-i18n="tabHome">Início</div><div data-i18n="tabClients">Clientes</div><div data-i18n="tabCalendar">Calendário</div><div class="on" data-i18n="tabReports">Relatórios</div></div>
+            </div>
+          </div>
+          <h3 data-i18n="tabReports">Relatórios</h3>
+          <p data-i18n="tabRepP">Recebido, a receber e atrasados por período e por cliente — a foto do seu mês.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RECURSOS -->
+  <section id="recursos" style="padding-top:6px">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="featH2">Feito pra quem vende e empresta</h2>
+        <p data-i18n="featSub">Recursos pensados para a rotina de quem trabalha com fiado, venda a prazo e empréstimo entre pessoas.</p>
+      </div>
+      <div class="feat-grid">
+        <div class="feat">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A5C33" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
+          <h3 data-i18n="f1t">3 tipos de conta</h3>
+          <p data-i18n="f1p">Empréstimo, venda a prazo e serviço — cada um com seu jeito de parcelar, no mesmo lugar.</p>
+        </div>
+        <div class="feat">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A5C33" stroke-width="2"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></div>
+          <h3 data-i18n="f2t">Juros do seu jeito</h3>
+          <p data-i18n="f2p">Você define o percentual: juros simples, compostos ou só os juros por mês, com o principal inteiro no fim do prazo.</p>
+        </div>
+        <div class="feat">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A5C33" stroke-width="2"><path d="M21.4 11.05 12.41 2.06A2 2 0 0 0 11 1.5H4a2.5 2.5 0 0 0-2.5 2.5v7c0 .53.21 1.04.59 1.41l9 9a2 2 0 0 0 2.82 0l7.49-7.49a2 2 0 0 0 0-2.82Z"/><circle cx="7.5" cy="7.5" r="1.3" fill="#0A5C33"/></svg></div>
+          <h3 data-i18n="f3t">Anexos de qualquer arquivo</h3>
+          <p data-i18n="f3p">Guarde junto da conta o contrato, a promissória, o recibo, uma foto, um áudio ou um documento.</p>
+        </div>
+        <div class="feat">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A5C33" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg></div>
+          <h3 data-i18n="f4t">Lembretes de vencimento</h3>
+          <p data-i18n="f4p">O app avisa você do que vence hoje, do que atrasou e do resumo da semana. Lembrete pra você — nunca cobrança automática pro seu cliente.</p>
+        </div>
+        <div class="feat">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A5C33" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div>
+          <h3 data-i18n="f5t">Recibo em PDF</h3>
+          <p data-i18n="f5p">Recebeu? Gere na hora um recibo bonito em PDF, com os dados do seu perfil, e mande pelo WhatsApp do cliente.</p>
+        </div>
+        <div class="feat">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A5C33" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg></div>
+          <h3 data-i18n="f6t">No seu idioma e na sua moeda</h3>
+          <p data-i18n="f6p">O app reconhece o país do seu aparelho e ajusta idioma, moeda e formato de datas automaticamente.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANOS -->
+  <section id="planos" style="padding-top:6px">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="plansH2">Planos simples, sem letra miúda</h2>
+        <p data-i18n="plansSub">Comece de graça. Quando o Fiadoka virar parte da sua rotina, escolha o plano que combina com você.</p>
+      </div>
+      <div class="plans-grid">
+        <div class="plan">
+          <h3 data-i18n="planFree">Grátis</h3>
+          <div class="price"><span class="v" data-i18n="priceFree">R$ 0</span></div>
+          <p class="desc" data-i18n="freeDesc">A caderneta completa, pra organizar tudo sem pagar nada.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A5C33" stroke-width="3"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pf1">Controle completo de contas e parcelas</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A5C33" stroke-width="3"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pf2">Empréstimo, venda a prazo e serviço</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A5C33" stroke-width="3"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pf3">Calendário de vencimentos e relatórios</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A5C33" stroke-width="3"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pf4">Com um anunciozinho discreto embaixo das telas</span></li>
+          </ul>
+        </div>
+        <div class="plan">
+          <h3 data-i18n="planNoAds">Sem anúncios</h3>
+          <div class="price"><span class="v" data-i18n="priceNoAds">R$ 5,90</span> <span class="per" data-i18n="perOnce">pagamento único</span></div>
+          <p class="desc" data-i18n="noAdsDesc">Pagou uma vez, o anúncio some pra sempre.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A5C33" stroke-width="3"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pn1">Tudo do plano Grátis</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A5C33" stroke-width="3"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pn2">Sem a faixa de anúncio nas telas</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A5C33" stroke-width="3"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pn3">Sem mensalidade: é uma vez só</span></li>
+          </ul>
+        </div>
+        <div class="plan featured">
+          <span class="badge" data-i18n="badgeComplete">MAIS COMPLETO</span>
+          <h3 data-i18n="planComplete">Completo</h3>
+          <div class="price"><span class="v" data-i18n="priceComplete">R$ 12,90</span> <span class="per" data-i18n="perMonth">/mês</span></div>
+          <p class="desc" data-i18n="completeDesc">Pra quem vive de recebíveis e quer toda a comodidade.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A5C33" stroke-width="3"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pc1">Sem anúncios</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A5C33" stroke-width="3"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pc2">Parcelas à vontade</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A5C33" stroke-width="3"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pc3">Anexos ilimitados</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A5C33" stroke-width="3"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pc4">Backup e nuvem</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A5C33" stroke-width="3"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pc5">Resumo e recibo em PDF</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A5C33" stroke-width="3"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pc6">Bloqueio por PIN</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A5C33" stroke-width="3"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pc7">Lembrete no WhatsApp com mensagem pronta</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A5C33" stroke-width="3"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pc8">Lembretes por push de vencimento e atraso</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="plans-note" data-i18n="plansNote">O valor do plano é o da loja do seu país.</p>
+      <div style="text-align:center;margin-top:26px">
+        <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.moynegociosdigitais.fiadoka">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19c0 .6.7 1 1.2.6l10.4-9.5c.4-.4.4-1 0-1.4L5.2 1.9C4.7 1.5 4 1.9 4 2.5Z"/><path d="m15.6 12.6 3.4 3.1c.6.5.5 1.4-.2 1.8l-3.9 2.2-3.6-3.3 4.3-3.8Z" fill="#E9A820"/><path d="m15.6 11.4-4.3-3.8 3.6-3.3 3.9 2.2c.7.4.8 1.3.2 1.8l-3.4 3.1Z" fill="#7FC79B"/></svg>
+          <span data-i18n="downloadPlay">Baixar no Google Play</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AJUDA / FAQ -->
+  <section id="ajuda" style="padding-top:6px">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="faqH2">Perguntas frequentes</h2>
+        <p><span data-i18n="faqSubA">Não achou sua dúvida? Escreva para </span><a href="mailto:contato@fiadoka.com">contato@fiadoka.com</a>.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq">
+          <summary><span data-i18n="q1">O app cobra meus clientes?</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 9 7 7 7-7"/></svg></summary>
+          <div class="ans" data-i18n="a1">Não. O Fiadoka é um controle pessoal — ele não cobra ninguém e não envia nada sozinho. Se você quiser lembrar um cliente, quem envia a mensagem é você, do seu próprio WhatsApp, no seu toque.</div>
+        </details>
+        <details class="faq">
+          <summary><span data-i18n="q2">Meus dados ficam onde?</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 9 7 7 7-7"/></svg></summary>
+          <div class="ans" data-i18n="a2">No seu aparelho. Suas contas, clientes e anexos ficam guardados no seu celular. A cópia na nuvem só existe se você assinar o plano Completo e ativar o backup.</div>
+        </details>
+        <details class="faq">
+          <summary><span data-i18n="q3">Perdi o celular, e agora?</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 9 7 7 7-7"/></svg></summary>
+          <div class="ans" data-i18n="a3">Se você tem o plano Completo com o backup ativo, é só instalar o Fiadoka no aparelho novo e restaurar: contas, parcelas e anexos voltam como estavam. Sem o backup, os dados ficam apenas no aparelho perdido.</div>
+        </details>
+        <details class="faq">
+          <summary><span data-i18n="q4">Como funcionam os juros?</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 9 7 7 7-7"/></svg></summary>
+          <div class="ans" data-i18n="a4">Você define o percentual e o regime: juros simples, juros compostos ou só os juros por mês (com o valor principal inteiro no fim do prazo). O app calcula o valor de cada parcela e as datas de vencimento — a entrada, quando houver, é abatida antes do cálculo.</div>
+        </details>
+        <details class="faq">
+          <summary><span data-i18n="q5">Posso usar em outro país ou idioma?</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 9 7 7 7-7"/></svg></summary>
+          <div class="ans" data-i18n="a5">Sim. O Fiadoka reconhece o país do seu aparelho e ajusta automaticamente o idioma, a moeda e o formato das datas.</div>
+        </details>
+        <details class="faq">
+          <summary><span data-i18n="q6">Como cancelo o plano?</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 9 7 7 7-7"/></svg></summary>
+          <div class="ans" data-i18n="a6">Pelo Google Play, quando quiser: abra a loja, vá em Assinaturas, escolha o Fiadoka e cancele. O plano continua ativo até o fim do período já pago, e suas contas não são apagadas.</div>
+        </details>
+      </div>
+    </div>
+  </section>
 
 </main>
-<footer>Fiadoka — um aplicativo da MOY EMPREENDIMENTOS LTDA · contato@fiadoka.com</footer>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#topo">
+          <img src="assets/logo-fiadoka.webp" alt="Logo do Fiadoka">
+          <span>
+            <span class="bname">Fiadoka</span><br>
+            <span class="bsub" data-i18n="brandSub">Recebíveis e Fiado</span>
+          </span>
+        </a>
+        <p style="margin-top:14px;font-size:.92rem;max-width:19rem" data-i18n="heroOfficial">Controle de recebíveis de vendas, fiado e empréstimos: parcelas e juros.</p>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <a href="#app" data-i18n="navApp">O app</a>
+        <a href="#como-funciona" data-i18n="navHow">Como funciona</a>
+        <a href="#planos" data-i18n="navPlans">Planos</a>
+        <a href="#ajuda" data-i18n="navHelp">Ajuda</a>
+      </nav>
+      <nav aria-label="Links legais">
+        <a href="#privacidade" data-doc="privacidade" data-i18n="legalPrivacy">Política de Privacidade</a>
+        <a href="#termos" data-doc="termos" data-i18n="legalTerms">Termos de Uso</a>
+        <a href="mailto:contato@fiadoka.com">contato@fiadoka.com</a>
+      </nav>
+    </div>
+    <div class="dev">
+      <span data-i18n-html="devLine">Desenvolvido por <strong>MOY EMPREENDIMENTOS LTDA</strong> — o Fiadoka é um aplicativo da MOY.</span>
+      <span>© 2026 MOY EMPREENDIMENTOS LTDA</span>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /home-view -->
+
+<!-- ================= POLÍTICA DE PRIVACIDADE ================= -->
+<div class="page-view" id="view-privacidade" role="main">
+  <div class="wrap doc">
+    <a class="back-link" href="#" data-back data-i18n="backLink">← Voltar ao site</a>
+    <h1 data-i18n="privTitle">Política de Privacidade</h1>
+    <p class="updated" data-i18n="docUpdated">Fiadoka · Última atualização: 27 de dezembro de 2026</p>
+
+    <p data-i18n-html="privIntro">O Fiadoka é um aplicativo de controle pessoal de recebíveis (vendas a prazo, fiado e empréstimos), desenvolvido pela <strong>MOY EMPREENDIMENTOS LTDA</strong>. Esta política explica, de forma direta, quais dados o app trata e onde eles ficam.</p>
+
+    <h2 data-i18n="privH1">1. Os dados das suas contas ficam no seu aparelho</h2>
+    <p data-i18n-html="privP1">Os clientes, contas, parcelas, valores e anexos que você cadastra são guardados <strong>localmente, no seu celular</strong>. Nós não recebemos, não lemos e não temos acesso a essas informações no uso normal do app.</p>
+
+    <h2 data-i18n="privH2">2. Backup em nuvem (opcional, plano Completo)</h2>
+    <p data-i18n="privP2">Se você assinar o plano Completo e ativar o backup, uma cópia dos seus dados é guardada na nuvem, vinculada à sua conta, com a única finalidade de permitir a restauração em caso de troca ou perda do aparelho. Você pode apagar o backup a qualquer momento dentro do app.</p>
+
+    <h2 data-i18n="privH3">3. Anúncios (plano Grátis)</h2>
+    <p data-i18n="privP3">No plano gratuito, o app exibe uma faixa discreta de anúncios fornecidos pelo Google AdMob. O Google pode coletar identificadores do aparelho para exibir e medir anúncios, conforme a política de privacidade do próprio Google. Nos planos pagos, nenhum anúncio é exibido.</p>
+
+    <h2 data-i18n="privH4">4. Compras e assinaturas</h2>
+    <p data-i18n-html="privP4">As compras dentro do app e as assinaturas são processadas pelo <strong>Google Play</strong>. Não temos acesso aos dados do seu cartão ou meio de pagamento — eles ficam com o Google.</p>
+
+    <h2 data-i18n="privH5">5. O que o app não faz</h2>
+    <ul>
+      <li data-i18n="privL1">Não envia mensagens nem cobra os seus clientes — qualquer contato é feito por você, dos seus próprios aplicativos.</li>
+      <li data-i18n="privL2">Não vende nem compartilha os dados das suas contas com terceiros.</li>
+      <li data-i18n="privL3">Não acessa sua lista de contatos sem a sua ação dentro do app.</li>
+    </ul>
+
+    <h2 data-i18n="privH6">6. Seus direitos</h2>
+    <p data-i18n="privP6">Como os dados ficam no seu aparelho, você os controla por completo: pode editar, exportar ou apagar tudo a qualquer momento, e desinstalar o app remove os dados locais. Para o backup em nuvem, a exclusão pode ser feita no próprio app ou pedida pelo e-mail abaixo.</p>
+
+    <h2 data-i18n="privH7">7. Contato</h2>
+    <p><span data-i18n="privP7a">Dúvidas sobre privacidade: </span><a href="mailto:contato@fiadoka.com">contato@fiadoka.com</a> — MOY EMPREENDIMENTOS LTDA.</p>
+  </div>
+</div>
+
+<!-- ================= TERMOS DE USO ================= -->
+<div class="page-view" id="view-termos" role="main">
+  <div class="wrap doc">
+    <a class="back-link" href="#" data-back data-i18n="backLink">← Voltar ao site</a>
+    <h1 data-i18n="termTitle">Termos de Uso</h1>
+    <p class="updated" data-i18n="docUpdated">Fiadoka · Última atualização: 27 de dezembro de 2026</p>
+
+    <p data-i18n-html="termIntro">Resumo dos termos do Fiadoka, aplicativo da <strong>MOY EMPREENDIMENTOS LTDA</strong>. Ao usar o app, você concorda com o que segue.</p>
+
+    <h2 data-i18n="termH1">1. O que o Fiadoka é</h2>
+    <p data-i18n-html="termP1">Uma ferramenta pessoal de controle e organização de recebíveis: vendas a prazo, fiado e empréstimos feitos por você. O Fiadoka <strong>não é</strong> uma instituição financeira, não empresta dinheiro, não movimenta valores e não faz cobranças em nome de ninguém.</p>
+
+    <h2 data-i18n="termH2">2. Sua responsabilidade</h2>
+    <p data-i18n="termP2">As contas, valores, juros e vencimentos cadastrados são de sua responsabilidade. Os cálculos do app seguem os percentuais e condições que você mesmo define; confira os valores antes de usá-los em qualquer acordo.</p>
+
+    <h2 data-i18n="termH3">3. Planos e pagamentos</h2>
+    <ul>
+      <li data-i18n-html="termL1"><strong>Grátis:</strong> controle completo, com uma faixa discreta de anúncios.</li>
+      <li data-i18n-html="termL2"><strong>Sem anúncios:</strong> pagamento único que remove os anúncios.</li>
+      <li data-i18n-html="termL3"><strong>Completo:</strong> assinatura mensal com os recursos avançados (nuvem, PDF, PIN, lembretes).</li>
+    </ul>
+    <p data-i18n="termP3">Pagamentos e cancelamentos são feitos pelo Google Play, pelas regras da loja. O valor exibido é o da loja do seu país.</p>
+
+    <h2 data-i18n="termH4">4. Disponibilidade</h2>
+    <p data-i18n="termP4">Trabalhamos para manter o app funcionando e seus dados seguros no seu aparelho, mas não garantimos operação ininterrupta. Mantenha o backup ativo (plano Completo) para proteger suas informações em caso de perda do aparelho.</p>
+
+    <h2 data-i18n="termH5">5. Contato</h2>
+    <p><a href="mailto:contato@fiadoka.com">contato@fiadoka.com</a> — MOY EMPREENDIMENTOS LTDA.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* ---------- Páginas internas (privacidade / termos) ---------- */
+  var views = { privacidade: document.getElementById('view-privacidade'), termos: document.getElementById('view-termos') };
+  function show(name){
+    var isDoc = !!name && !!views[name];
+    document.body.classList.toggle('view-doc', isDoc);
+    Object.keys(views).forEach(function(k){ views[k].classList.toggle('active', k === name); });
+    window.scrollTo(0,0);
+  }
+  function route(){
+    var h = (location.hash || '').replace('#','');
+    show(views[h] ? h : null);
+  }
+  document.querySelectorAll('[data-doc]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      history.pushState(null,'','#'+a.getAttribute('data-doc'));
+      route();
+    });
+  });
+  document.querySelectorAll('[data-back]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      history.pushState(null,'', location.pathname + location.search);
+      show(null);
+    });
+  });
+  window.addEventListener('hashchange', route);
+  window.addEventListener('popstate', route);
+  route();
+
+  /* ---------- Multilíngue ---------- */
+  var VIDEO = {
+    'pt-BR': { src:'assets/video-site-ptbr.mp4', poster:'assets/poster-ptbr.jpg' },
+    'pt-PT': { src:'assets/video-site-ptpt.mp4', poster:'assets/poster-ptpt.jpg' },
+    'es':    { src:'assets/video-site-es.mp4',   poster:'assets/poster-es.jpg' },
+    'en':    { src:'assets/video-site-en.mp4',   poster:'assets/poster-en.jpg' }
+  };
+
+  var I18N = {
+  'pt-BR': {
+    docTitle:"Fiadoka — Recebíveis e Fiado",
+    metaDesc:"Controle de recebíveis de vendas, fiado e empréstimos: parcelas e juros. A caderneta de fiado no seu celular.",
+    brandSub:"Recebíveis e Fiado",
+    navApp:"O app", navHow:"Como funciona", navPlans:"Planos", navHelp:"Ajuda",
+    heroH1:"Fiadoka — <span class='gold'>Recebíveis</span> e Fiado",
+    heroOfficial:"Controle de recebíveis de vendas, fiado e empréstimos: parcelas e juros.",
+    heroSupport:"A sua caderneta de fiado, agora no celular. Cadastre quem comprou, quem pegou emprestado ou quem contratou seu serviço — e saiba sempre <strong>quem deve, quanto deve e quando vence</strong>. Sem papel, sem conta de cabeça.",
+    downloadPlay:"Baixar no Google Play", appStoreSoon:"Em breve na App Store",
+    moySeal:"Um aplicativo da <strong>MOY EMPREENDIMENTOS LTDA</strong>",
+    mockHello:"Bom dia! Sua caderneta de hoje",
+    lblTotal:"Total a receber", val6240:"R$ 6.240,00", lblDueToday:"Vence hoje", val850:"R$ 850,00", lblOverdue:"Atrasados", val440:"R$ 440,00",
+    itemCarlos:"Carlos — Geladeira", inst3of10:"Parcela 3 de 10", amt30629:"R$ 306,29", tagLateF:"Atrasada",
+    itemAna:"Ana — Empréstimo", inst2of6:"Parcela 2 de 6", amt440:"R$ 440,00", tagDueToday:"Vence hoje",
+    itemJoao:"João — Serviço", inst1of3:"Parcela 1 de 3", amt500:"R$ 500,00", tagOnTime:"Em dia",
+    tabHome:"Início", tabClients:"Clientes", tabCalendar:"Calendário", tabReports:"Relatórios",
+    videoH2:"Veja o Fiadoka funcionando",
+    videoSub:"Um passeio rápido pelo app: cadastrar uma conta, acompanhar as parcelas no calendário e marcar o recebimento.",
+    videoBadge:"Português (Brasil)",
+    videoCap:"Vídeo demonstrativo com narração — o idioma do vídeo acompanha o idioma escolhido no topo.",
+    videoAria:"Vídeo demonstrativo do Fiadoka",
+    tabsH2:"As abas do app", tabsSub:"Tudo o que você fazia na caderneta, organizado em telas simples.",
+    scrSubHome:"Resumo do dia", lblToReceive:"A receber", val850s:"R$ 850", val440s:"R$ 440", amt440s:"R$ 440", tagTodayS:"Hoje", amt306s:"R$ 306",
+    tabHomeP:"O total a receber, o que vence hoje e o que está atrasado — de cara, ao abrir o app.",
+    scrNewTitle:"Nova conta", scrNewSub:"Empréstimo · Venda · Serviço", lblClient:"Cliente",
+    chipLoan:"Empréstimo", chipSale:"Venda a prazo", chipService:"Serviço",
+    lblValue:"Valor", val3299:"R$ 3.299", lblInterest:"Juros", lblDown:"Entrada", val500s:"R$ 500", lblInst:"Parcelas", lblEachInst:"Cada parcela", ctaSave:"Salvar conta",
+    tabNewP:"Cadastre a venda, o fiado ou o empréstimo: o app calcula as parcelas e os vencimentos.",
+    scrCalSub:"Vencimentos do mês", calMonth:"Janeiro de 2027",
+    dow0:"D", dow1:"S", dow2:"T", dow3:"Q", dow4:"Q", dow5:"S", dow6:"S",
+    calDay10:"Dia 10 — Ana", calDay13:"Dia 13 — Carlos", tagUpcoming:"A vencer",
+    calLegend:"Dias marcados: vencimentos do mês, com atrasados em destaque.",
+    tabCalP:"Todos os vencimentos do mês num relance — nenhum pagamento passa batido.",
+    scrRepSub:"Hoje · Semana · Mês · Período", lblReceived:"Recebido", val2180:"R$ 2.180", val6240s:"R$ 6.240",
+    lblByClient:"Por cliente", val3062:"R$ 3.062", val2200:"R$ 2.200", val978:"R$ 978",
+    repOverdueT:"Atrasados no período", repOverdueS:"1 cliente · 1 parcela", tagLateS:"Atrasado",
+    tabRepP:"Recebido, a receber e atrasados por período e por cliente — a foto do seu mês.",
+    featH2:"Feito pra quem vende e empresta",
+    featSub:"Recursos pensados para a rotina de quem trabalha com fiado, venda a prazo e empréstimo entre pessoas.",
+    f1t:"3 tipos de conta", f1p:"Empréstimo, venda a prazo e serviço — cada um com seu jeito de parcelar, no mesmo lugar.",
+    f2t:"Juros do seu jeito", f2p:"Você define o percentual: juros simples, compostos ou só os juros por mês, com o principal inteiro no fim do prazo.",
+    f3t:"Anexos de qualquer arquivo", f3p:"Guarde junto da conta o contrato, a promissória, o recibo, uma foto, um áudio ou um documento.",
+    f4t:"Lembretes de vencimento", f4p:"O app avisa você do que vence hoje, do que atrasou e do resumo da semana. Lembrete pra você — nunca cobrança automática pro seu cliente.",
+    f5t:"Recibo em PDF", f5p:"Recebeu? Gere na hora um recibo bonito em PDF, com os dados do seu perfil, e mande pelo WhatsApp do cliente.",
+    f6t:"No seu idioma e na sua moeda", f6p:"O app reconhece o país do seu aparelho e ajusta idioma, moeda e formato de datas automaticamente.",
+    plansH2:"Planos simples, sem letra miúda",
+    plansSub:"Comece de graça. Quando o Fiadoka virar parte da sua rotina, escolha o plano que combina com você.",
+    planFree:"Grátis", priceFree:"R$ 0", freeDesc:"A caderneta completa, pra organizar tudo sem pagar nada.",
+    pf1:"Controle completo de contas e parcelas", pf2:"Empréstimo, venda a prazo e serviço", pf3:"Calendário de vencimentos e relatórios", pf4:"Com um anunciozinho discreto embaixo das telas",
+    planNoAds:"Sem anúncios", priceNoAds:"R$ 5,90", perOnce:"pagamento único", noAdsDesc:"Pagou uma vez, o anúncio some pra sempre.",
+    pn1:"Tudo do plano Grátis", pn2:"Sem a faixa de anúncio nas telas", pn3:"Sem mensalidade: é uma vez só",
+    badgeComplete:"MAIS COMPLETO", planComplete:"Completo", priceComplete:"R$ 12,90", perMonth:"/mês",
+    completeDesc:"Pra quem vive de recebíveis e quer toda a comodidade.",
+    pc1:"Sem anúncios", pc2:"Parcelas à vontade", pc3:"Anexos ilimitados", pc4:"Backup e nuvem", pc5:"Resumo e recibo em PDF", pc6:"Bloqueio por PIN", pc7:"Lembrete no WhatsApp com mensagem pronta", pc8:"Lembretes por push de vencimento e atraso",
+    plansNote:"O valor do plano é o da loja do seu país.",
+    faqH2:"Perguntas frequentes", faqSubA:"Não achou sua dúvida? Escreva para ",
+    q1:"O app cobra meus clientes?", a1:"Não. O Fiadoka é um controle pessoal — ele não cobra ninguém e não envia nada sozinho. Se você quiser lembrar um cliente, quem envia a mensagem é você, do seu próprio WhatsApp, no seu toque.",
+    q2:"Meus dados ficam onde?", a2:"No seu aparelho. Suas contas, clientes e anexos ficam guardados no seu celular. A cópia na nuvem só existe se você assinar o plano Completo e ativar o backup.",
+    q3:"Perdi o celular, e agora?", a3:"Se você tem o plano Completo com o backup ativo, é só instalar o Fiadoka no aparelho novo e restaurar: contas, parcelas e anexos voltam como estavam. Sem o backup, os dados ficam apenas no aparelho perdido.",
+    q4:"Como funcionam os juros?", a4:"Você define o percentual e o regime: juros simples, juros compostos ou só os juros por mês (com o valor principal inteiro no fim do prazo). O app calcula o valor de cada parcela e as datas de vencimento — a entrada, quando houver, é abatida antes do cálculo.",
+    q5:"Posso usar em outro país ou idioma?", a5:"Sim. O Fiadoka reconhece o país do seu aparelho e ajusta automaticamente o idioma, a moeda e o formato das datas.",
+    q6:"Como cancelo o plano?", a6:"Pelo Google Play, quando quiser: abra a loja, vá em Assinaturas, escolha o Fiadoka e cancele. O plano continua ativo até o fim do período já pago, e suas contas não são apagadas.",
+    legalPrivacy:"Política de Privacidade", legalTerms:"Termos de Uso",
+    devLine:"Desenvolvido por <strong>MOY EMPREENDIMENTOS LTDA</strong> — o Fiadoka é um aplicativo da MOY.",
+    backLink:"← Voltar ao site",
+    privTitle:"Política de Privacidade", docUpdated:"Fiadoka · Última atualização: 27 de dezembro de 2026",
+    privIntro:"O Fiadoka é um aplicativo de controle pessoal de recebíveis (vendas a prazo, fiado e empréstimos), desenvolvido pela <strong>MOY EMPREENDIMENTOS LTDA</strong>. Esta política explica, de forma direta, quais dados o app trata e onde eles ficam.",
+    privH1:"1. Os dados das suas contas ficam no seu aparelho",
+    privP1:"Os clientes, contas, parcelas, valores e anexos que você cadastra são guardados <strong>localmente, no seu celular</strong>. Nós não recebemos, não lemos e não temos acesso a essas informações no uso normal do app.",
+    privH2:"2. Backup em nuvem (opcional, plano Completo)",
+    privP2:"Se você assinar o plano Completo e ativar o backup, uma cópia dos seus dados é guardada na nuvem, vinculada à sua conta, com a única finalidade de permitir a restauração em caso de troca ou perda do aparelho. Você pode apagar o backup a qualquer momento dentro do app.",
+    privH3:"3. Anúncios (plano Grátis)",
+    privP3:"No plano gratuito, o app exibe uma faixa discreta de anúncios fornecidos pelo Google AdMob. O Google pode coletar identificadores do aparelho para exibir e medir anúncios, conforme a política de privacidade do próprio Google. Nos planos pagos, nenhum anúncio é exibido.",
+    privH4:"4. Compras e assinaturas",
+    privP4:"As compras dentro do app e as assinaturas são processadas pelo <strong>Google Play</strong>. Não temos acesso aos dados do seu cartão ou meio de pagamento — eles ficam com o Google.",
+    privH5:"5. O que o app não faz",
+    privL1:"Não envia mensagens nem cobra os seus clientes — qualquer contato é feito por você, dos seus próprios aplicativos.",
+    privL2:"Não vende nem compartilha os dados das suas contas com terceiros.",
+    privL3:"Não acessa sua lista de contatos sem a sua ação dentro do app.",
+    privH6:"6. Seus direitos",
+    privP6:"Como os dados ficam no seu aparelho, você os controla por completo: pode editar, exportar ou apagar tudo a qualquer momento, e desinstalar o app remove os dados locais. Para o backup em nuvem, a exclusão pode ser feita no próprio app ou pedida pelo e-mail abaixo.",
+    privH7:"7. Contato", privP7a:"Dúvidas sobre privacidade: ",
+    termTitle:"Termos de Uso",
+    termIntro:"Resumo dos termos do Fiadoka, aplicativo da <strong>MOY EMPREENDIMENTOS LTDA</strong>. Ao usar o app, você concorda com o que segue.",
+    termH1:"1. O que o Fiadoka é",
+    termP1:"Uma ferramenta pessoal de controle e organização de recebíveis: vendas a prazo, fiado e empréstimos feitos por você. O Fiadoka <strong>não é</strong> uma instituição financeira, não empresta dinheiro, não movimenta valores e não faz cobranças em nome de ninguém.",
+    termH2:"2. Sua responsabilidade",
+    termP2:"As contas, valores, juros e vencimentos cadastrados são de sua responsabilidade. Os cálculos do app seguem os percentuais e condições que você mesmo define; confira os valores antes de usá-los em qualquer acordo.",
+    termH3:"3. Planos e pagamentos",
+    termL1:"<strong>Grátis:</strong> controle completo, com uma faixa discreta de anúncios.",
+    termL2:"<strong>Sem anúncios:</strong> pagamento único que remove os anúncios.",
+    termL3:"<strong>Completo:</strong> assinatura mensal com os recursos avançados (nuvem, PDF, PIN, lembretes).",
+    termP3:"Pagamentos e cancelamentos são feitos pelo Google Play, pelas regras da loja. O valor exibido é o da loja do seu país.",
+    termH4:"4. Disponibilidade",
+    termP4:"Trabalhamos para manter o app funcionando e seus dados seguros no seu aparelho, mas não garantimos operação ininterrupta. Mantenha o backup ativo (plano Completo) para proteger suas informações em caso de perda do aparelho.",
+    termH5:"5. Contato"
+  },
+  'pt-PT': {
+    docTitle:"Fiadoka — Recebíveis e Fiado",
+    metaDesc:"Controlo de recebíveis de vendas, fiado e empréstimos: prestações e juros. A caderneta de fiado no seu telemóvel.",
+    brandSub:"Recebíveis e Fiado",
+    navApp:"A app", navHow:"Como funciona", navPlans:"Planos", navHelp:"Ajuda",
+    heroH1:"Fiadoka — <span class='gold'>Recebíveis</span> e Fiado",
+    heroOfficial:"Controlo de recebíveis de vendas, fiado e empréstimos: prestações e juros.",
+    heroSupport:"A sua caderneta de fiado, agora no telemóvel. Registe quem comprou, quem pediu emprestado ou quem contratou o seu serviço — e saiba sempre <strong>quem deve, quanto deve e quando vence</strong>. Sem papel, sem contas de cabeça.",
+    downloadPlay:"Descarregar no Google Play", appStoreSoon:"Em breve na App Store",
+    moySeal:"Uma aplicação da <strong>MOY EMPREENDIMENTOS LTDA</strong>",
+    mockHello:"Bom dia! A sua caderneta de hoje",
+    lblTotal:"Total a receber", val6240:"6.240,00 €", lblDueToday:"Vence hoje", val850:"850,00 €", lblOverdue:"Em atraso", val440:"440,00 €",
+    itemCarlos:"Carlos — Frigorífico", inst3of10:"Prestação 3 de 10", amt30629:"306,29 €", tagLateF:"Em atraso",
+    itemAna:"Ana — Empréstimo", inst2of6:"Prestação 2 de 6", amt440:"440,00 €", tagDueToday:"Vence hoje",
+    itemJoao:"João — Serviço", inst1of3:"Prestação 1 de 3", amt500:"500,00 €", tagOnTime:"Em dia",
+    tabHome:"Início", tabClients:"Clientes", tabCalendar:"Calendário", tabReports:"Relatórios",
+    videoH2:"Veja o Fiadoka a funcionar",
+    videoSub:"Um passeio rápido pela app: registar uma conta, acompanhar as prestações no calendário e marcar o recebimento.",
+    videoBadge:"Português (Portugal)",
+    videoCap:"Vídeo demonstrativo com narração — o idioma do vídeo acompanha o idioma escolhido no topo.",
+    videoAria:"Vídeo demonstrativo do Fiadoka",
+    tabsH2:"Os separadores da app", tabsSub:"Tudo o que fazia na caderneta, organizado em ecrãs simples.",
+    scrSubHome:"Resumo do dia", lblToReceive:"A receber", val850s:"850 €", val440s:"440 €", amt440s:"440 €", tagTodayS:"Hoje", amt306s:"306 €",
+    tabHomeP:"O total a receber, o que vence hoje e o que está em atraso — logo ao abrir a app.",
+    scrNewTitle:"Nova conta", scrNewSub:"Empréstimo · Venda · Serviço", lblClient:"Cliente",
+    chipLoan:"Empréstimo", chipSale:"Venda a prestações", chipService:"Serviço",
+    lblValue:"Valor", val3299:"3.299 €", lblInterest:"Juros", lblDown:"Entrada", val500s:"500 €", lblInst:"Prestações", lblEachInst:"Cada prestação", ctaSave:"Guardar conta",
+    tabNewP:"Registe a venda, o fiado ou o empréstimo: a app calcula as prestações e os vencimentos.",
+    scrCalSub:"Vencimentos do mês", calMonth:"Janeiro de 2027",
+    dow0:"D", dow1:"S", dow2:"T", dow3:"Q", dow4:"Q", dow5:"S", dow6:"S",
+    calDay10:"Dia 10 — Ana", calDay13:"Dia 13 — Carlos", tagUpcoming:"A vencer",
+    calLegend:"Dias marcados: vencimentos do mês, com os atrasados em destaque.",
+    tabCalP:"Todos os vencimentos do mês num relance — nenhum pagamento passa despercebido.",
+    scrRepSub:"Hoje · Semana · Mês · Período", lblReceived:"Recebido", val2180:"2.180 €", val6240s:"6.240 €",
+    lblByClient:"Por cliente", val3062:"3.062 €", val2200:"2.200 €", val978:"978 €",
+    repOverdueT:"Em atraso no período", repOverdueS:"1 cliente · 1 prestação", tagLateS:"Em atraso",
+    tabRepP:"Recebido, a receber e em atraso por período e por cliente — a fotografia do seu mês.",
+    featH2:"Feito para quem vende e empresta",
+    featSub:"Funcionalidades pensadas para a rotina de quem trabalha com fiado, venda a prestações e empréstimos entre pessoas.",
+    f1t:"3 tipos de conta", f1p:"Empréstimo, venda a prestações e serviço — cada um com a sua forma de parcelar, no mesmo lugar.",
+    f2t:"Juros à sua maneira", f2p:"Define a percentagem: juros simples, compostos ou apenas os juros por mês, com o capital inteiro no fim do prazo.",
+    f3t:"Anexos de qualquer ficheiro", f3p:"Guarde junto à conta o contrato, a promissória, o recibo, uma fotografia, um áudio ou um documento.",
+    f4t:"Lembretes de vencimento", f4p:"A app avisa-o do que vence hoje, do que está em atraso e do resumo da semana. Lembrete para si — nunca uma cobrança automática ao seu cliente.",
+    f5t:"Recibo em PDF", f5p:"Recebeu? Gere na hora um recibo bonito em PDF, com os dados do seu perfil, e envie pelo WhatsApp do cliente.",
+    f6t:"No seu idioma e na sua moeda", f6p:"A app reconhece o país do seu aparelho e ajusta idioma, moeda e formato de datas automaticamente.",
+    plansH2:"Planos simples, sem letras pequenas",
+    plansSub:"Comece grátis. Quando o Fiadoka fizer parte da sua rotina, escolha o plano ideal para si.",
+    planFree:"Grátis", priceFree:"0 €", freeDesc:"A caderneta completa, para organizar tudo sem pagar nada.",
+    pf1:"Controlo completo de contas e prestações", pf2:"Empréstimo, venda a prestações e serviço", pf3:"Calendário de vencimentos e relatórios", pf4:"Com um pequeno anúncio discreto no fundo dos ecrãs",
+    planNoAds:"Sem anúncios", priceNoAds:"5,90 €", perOnce:"pagamento único", noAdsDesc:"Pagou uma vez, o anúncio desaparece para sempre.",
+    pn1:"Tudo do plano Grátis", pn2:"Sem a faixa de anúncios nos ecrãs", pn3:"Sem mensalidade: é uma única vez",
+    badgeComplete:"MAIS COMPLETO", planComplete:"Completo", priceComplete:"12,90 €", perMonth:"/mês",
+    completeDesc:"Para quem vive de recebíveis e quer toda a comodidade.",
+    pc1:"Sem anúncios", pc2:"Prestações sem limite", pc3:"Anexos ilimitados", pc4:"Cópia de segurança e nuvem", pc5:"Resumo e recibo em PDF", pc6:"Bloqueio por PIN", pc7:"Lembrete no WhatsApp com mensagem pronta", pc8:"Lembretes push de vencimento e atraso",
+    plansNote:"O valor do plano é o da loja do seu país.",
+    faqH2:"Perguntas frequentes", faqSubA:"Não encontrou a sua dúvida? Escreva para ",
+    q1:"A app cobra os meus clientes?", a1:"Não. O Fiadoka é um controlo pessoal — não cobra ninguém nem envia nada sozinho. Se quiser lembrar um cliente, quem envia a mensagem é você, do seu próprio WhatsApp, com o seu toque.",
+    q2:"Onde ficam os meus dados?", a2:"No seu aparelho. As suas contas, clientes e anexos ficam guardados no seu telemóvel. A cópia na nuvem só existe se subscrever o plano Completo e ativar a cópia de segurança.",
+    q3:"Perdi o telemóvel, e agora?", a3:"Se tem o plano Completo com a cópia de segurança ativa, basta instalar o Fiadoka no aparelho novo e restaurar: contas, prestações e anexos voltam como estavam. Sem a cópia, os dados ficam apenas no aparelho perdido.",
+    q4:"Como funcionam os juros?", a4:"Define a percentagem e o regime: juros simples, juros compostos ou apenas os juros por mês (com o capital inteiro no fim do prazo). A app calcula o valor de cada prestação e as datas de vencimento — a entrada, quando existe, é abatida antes do cálculo.",
+    q5:"Posso usar noutro país ou idioma?", a5:"Sim. O Fiadoka reconhece o país do seu aparelho e ajusta automaticamente o idioma, a moeda e o formato das datas.",
+    q6:"Como cancelo o plano?", a6:"Pelo Google Play, quando quiser: abra a loja, vá a Subscrições, escolha o Fiadoka e cancele. O plano continua ativo até ao fim do período já pago, e as suas contas não são apagadas.",
+    legalPrivacy:"Política de Privacidade", legalTerms:"Termos de Utilização",
+    devLine:"Desenvolvido por <strong>MOY EMPREENDIMENTOS LTDA</strong> — o Fiadoka é uma aplicação da MOY.",
+    backLink:"← Voltar ao site",
+    privTitle:"Política de Privacidade", docUpdated:"Fiadoka · Última atualização: 27 de dezembro de 2026",
+    privIntro:"O Fiadoka é uma aplicação de controlo pessoal de recebíveis (vendas a prestações, fiado e empréstimos), desenvolvida pela <strong>MOY EMPREENDIMENTOS LTDA</strong>. Esta política explica, de forma direta, que dados a app trata e onde eles ficam.",
+    privH1:"1. Os dados das suas contas ficam no seu aparelho",
+    privP1:"Os clientes, contas, prestações, valores e anexos que regista são guardados <strong>localmente, no seu telemóvel</strong>. Nós não recebemos, não lemos e não temos acesso a essas informações na utilização normal da app.",
+    privH2:"2. Cópia de segurança na nuvem (opcional, plano Completo)",
+    privP2:"Se subscrever o plano Completo e ativar a cópia de segurança, uma cópia dos seus dados é guardada na nuvem, associada à sua conta, com a única finalidade de permitir a restauração em caso de troca ou perda do aparelho. Pode apagar a cópia a qualquer momento dentro da app.",
+    privH3:"3. Anúncios (plano Grátis)",
+    privP3:"No plano gratuito, a app exibe uma faixa discreta de anúncios fornecidos pelo Google AdMob. A Google pode recolher identificadores do aparelho para exibir e medir anúncios, conforme a política de privacidade da própria Google. Nos planos pagos, não é exibido qualquer anúncio.",
+    privH4:"4. Compras e subscrições",
+    privP4:"As compras dentro da app e as subscrições são processadas pelo <strong>Google Play</strong>. Não temos acesso aos dados do seu cartão ou meio de pagamento — ficam com a Google.",
+    privH5:"5. O que a app não faz",
+    privL1:"Não envia mensagens nem cobra os seus clientes — qualquer contacto é feito por si, a partir das suas próprias aplicações.",
+    privL2:"Não vende nem partilha os dados das suas contas com terceiros.",
+    privL3:"Não acede à sua lista de contactos sem a sua ação dentro da app.",
+    privH6:"6. Os seus direitos",
+    privP6:"Como os dados ficam no seu aparelho, controla-os por completo: pode editar, exportar ou apagar tudo a qualquer momento, e desinstalar a app remove os dados locais. Quanto à cópia na nuvem, a eliminação pode ser feita na própria app ou pedida pelo e-mail abaixo.",
+    privH7:"7. Contacto", privP7a:"Dúvidas sobre privacidade: ",
+    termTitle:"Termos de Utilização",
+    termIntro:"Resumo dos termos do Fiadoka, aplicação da <strong>MOY EMPREENDIMENTOS LTDA</strong>. Ao utilizar a app, concorda com o que se segue.",
+    termH1:"1. O que é o Fiadoka",
+    termP1:"Uma ferramenta pessoal de controlo e organização de recebíveis: vendas a prestações, fiado e empréstimos feitos por si. O Fiadoka <strong>não é</strong> uma instituição financeira, não empresta dinheiro, não movimenta valores e não faz cobranças em nome de ninguém.",
+    termH2:"2. A sua responsabilidade",
+    termP2:"As contas, valores, juros e vencimentos registados são da sua responsabilidade. Os cálculos da app seguem as percentagens e condições que você próprio define; confirme os valores antes de os utilizar em qualquer acordo.",
+    termH3:"3. Planos e pagamentos",
+    termL1:"<strong>Grátis:</strong> controlo completo, com uma faixa discreta de anúncios.",
+    termL2:"<strong>Sem anúncios:</strong> pagamento único que remove os anúncios.",
+    termL3:"<strong>Completo:</strong> subscrição mensal com as funcionalidades avançadas (nuvem, PDF, PIN, lembretes).",
+    termP3:"Os pagamentos e cancelamentos são feitos pelo Google Play, segundo as regras da loja. O valor apresentado é o da loja do seu país.",
+    termH4:"4. Disponibilidade",
+    termP4:"Trabalhamos para manter a app a funcionar e os seus dados seguros no seu aparelho, mas não garantimos um funcionamento ininterrupto. Mantenha a cópia de segurança ativa (plano Completo) para proteger as suas informações em caso de perda do aparelho.",
+    termH5:"5. Contacto"
+  },
+
+  'es': {
+    docTitle:"Fiadoka — Cobros y Fiado",
+    metaDesc:"Control de cobros de ventas, fiado y préstamos: cuotas e intereses. Tu libreta de fiado en el celular.",
+    brandSub:"Cobros y fiado",
+    navApp:"La app", navHow:"Cómo funciona", navPlans:"Planes", navHelp:"Ayuda",
+    heroH1:"Fiadoka — <span class='gold'>Cobros</span> y Fiado",
+    heroOfficial:"Control de cobros de ventas, fiado y préstamos: cuotas e intereses.",
+    heroSupport:"Tu libreta de fiado, ahora en el celular. Registra quién compró, quién pidió prestado o quién contrató tu servicio — y sabe siempre <strong>quién debe, cuánto debe y cuándo vence</strong>. Sin papel, sin cuentas de memoria.",
+    downloadPlay:"Descargar en Google Play", appStoreSoon:"Pronto en la App Store",
+    moySeal:"Una aplicación de <strong>MOY EMPREENDIMENTOS LTDA</strong>",
+    mockHello:"¡Buenos días! Tu libreta de hoy",
+    lblTotal:"Total por cobrar", val6240:"6.240,00 €", lblDueToday:"Vence hoy", val850:"850,00 €", lblOverdue:"Vencidos", val440:"440,00 €",
+    itemCarlos:"Carlos — Nevera", inst3of10:"Cuota 3 de 10", amt30629:"306,29 €", tagLateF:"Vencida",
+    itemAna:"Ana — Préstamo", inst2of6:"Cuota 2 de 6", amt440:"440,00 €", tagDueToday:"Vence hoy",
+    itemJoao:"João — Servicio", inst1of3:"Cuota 1 de 3", amt500:"500,00 €", tagOnTime:"Al día",
+    tabHome:"Inicio", tabClients:"Clientes", tabCalendar:"Calendario", tabReports:"Informes",
+    videoH2:"Mira el Fiadoka en acción",
+    videoSub:"Un recorrido rápido por la app: registrar una cuenta, seguir las cuotas en el calendario y marcar el cobro.",
+    videoBadge:"Español",
+    videoCap:"Video demostrativo con narración — el idioma del video sigue el idioma elegido arriba.",
+    videoAria:"Video demostrativo de Fiadoka",
+    tabsH2:"Las pestañas de la app", tabsSub:"Todo lo que hacías en la libreta, organizado en pantallas simples.",
+    scrSubHome:"Resumen del día", lblToReceive:"Por cobrar", val850s:"850 €", val440s:"440 €", amt440s:"440 €", tagTodayS:"Hoy", amt306s:"306 €",
+    tabHomeP:"El total por cobrar, lo que vence hoy y lo que está vencido — de una vez, al abrir la app.",
+    scrNewTitle:"Nueva cuenta", scrNewSub:"Préstamo · Venta · Servicio", lblClient:"Cliente",
+    chipLoan:"Préstamo", chipSale:"Venta a plazos", chipService:"Servicio",
+    lblValue:"Importe", val3299:"3.299 €", lblInterest:"Intereses", lblDown:"Anticipo", val500s:"500 €", lblInst:"Cuotas", lblEachInst:"Cada cuota", ctaSave:"Guardar cuenta",
+    tabNewP:"Registra la venta, el fiado o el préstamo: la app calcula las cuotas y los vencimientos.",
+    scrCalSub:"Vencimientos del mes", calMonth:"Enero de 2027",
+    dow0:"D", dow1:"L", dow2:"M", dow3:"M", dow4:"J", dow5:"V", dow6:"S",
+    calDay10:"Día 10 — Ana", calDay13:"Día 13 — Carlos", tagUpcoming:"Por vencer",
+    calLegend:"Días marcados: vencimientos del mes, con los vencidos destacados.",
+    tabCalP:"Todos los vencimientos del mes de un vistazo — ningún pago se te escapa.",
+    scrRepSub:"Hoy · Semana · Mes · Periodo", lblReceived:"Cobrado", val2180:"2.180 €", val6240s:"6.240 €",
+    lblByClient:"Por cliente", val3062:"3.062 €", val2200:"2.200 €", val978:"978 €",
+    repOverdueT:"Vencidos en el periodo", repOverdueS:"1 cliente · 1 cuota", tagLateS:"Vencido",
+    tabRepP:"Cobrado, por cobrar y vencidos por periodo y por cliente — la foto de tu mes.",
+    featH2:"Hecho para quien vende y presta",
+    featSub:"Funciones pensadas para la rutina de quien trabaja con fiado, ventas a plazos y préstamos entre personas.",
+    f1t:"3 tipos de cuenta", f1p:"Préstamo, venta a plazos y servicio — cada uno con su forma de dividir en cuotas, en el mismo lugar.",
+    f2t:"Intereses a tu manera", f2p:"Tú defines el porcentaje: interés simple, compuesto o solo los intereses por mes, con el capital completo al final del plazo.",
+    f3t:"Adjuntos de cualquier archivo", f3p:"Guarda junto a la cuenta el contrato, el pagaré, el recibo, una foto, un audio o un documento.",
+    f4t:"Recordatorios de vencimiento", f4p:"La app te avisa de lo que vence hoy, de lo que está vencido y del resumen de la semana. Recordatorio para ti — nunca un cobro automático a tu cliente.",
+    f5t:"Recibo en PDF", f5p:"¿Cobraste? Genera al instante un recibo bonito en PDF, con los datos de tu perfil, y envíalo por el WhatsApp del cliente.",
+    f6t:"En tu idioma y tu moneda", f6p:"La app reconoce el país de tu dispositivo y ajusta automáticamente el idioma, la moneda y el formato de fechas.",
+    plansH2:"Planes simples, sin letra pequeña",
+    plansSub:"Empieza gratis. Cuando Fiadoka sea parte de tu rutina, elige el plan que va contigo.",
+    planFree:"Gratis", priceFree:"0 €", freeDesc:"La libreta completa, para organizarlo todo sin pagar nada.",
+    pf1:"Control completo de cuentas y cuotas", pf2:"Préstamo, venta a plazos y servicio", pf3:"Calendario de vencimientos e informes", pf4:"Con un anuncito discreto al pie de las pantallas",
+    planNoAds:"Sin anuncios", priceNoAds:"5,90 €", perOnce:"pago único", noAdsDesc:"Pagas una vez y el anuncio desaparece para siempre.",
+    pn1:"Todo lo del plan Gratis", pn2:"Sin la franja de anuncios en las pantallas", pn3:"Sin mensualidad: es una sola vez",
+    badgeComplete:"EL MÁS COMPLETO", planComplete:"Completo", priceComplete:"12,90 €", perMonth:"/mes",
+    completeDesc:"Para quien vive de los cobros y quiere toda la comodidad.",
+    pc1:"Sin anuncios", pc2:"Cuotas ilimitadas", pc3:"Adjuntos ilimitados", pc4:"Copia de seguridad y nube", pc5:"Resumen y recibo en PDF", pc6:"Bloqueo por PIN", pc7:"Recordatorio en WhatsApp con mensaje listo", pc8:"Recordatorios push de vencimiento y atraso",
+    plansNote:"El precio del plan es el de la tienda de tu país.",
+    faqH2:"Preguntas frecuentes", faqSubA:"¿No encontraste tu duda? Escribe a ",
+    q1:"¿La app cobra a mis clientes?", a1:"No. Fiadoka es un control personal — no cobra a nadie ni envía nada por sí solo. Si quieres recordarle a un cliente, quien envía el mensaje eres tú, desde tu propio WhatsApp, con tu toque.",
+    q2:"¿Dónde quedan mis datos?", a2:"En tu dispositivo. Tus cuentas, clientes y adjuntos se guardan en tu celular. La copia en la nube solo existe si contratas el plan Completo y activas la copia de seguridad.",
+    q3:"Perdí el celular, ¿y ahora?", a3:"Si tienes el plan Completo con la copia de seguridad activa, solo instala Fiadoka en el dispositivo nuevo y restaura: cuentas, cuotas y adjuntos vuelven como estaban. Sin la copia, los datos quedan solo en el dispositivo perdido.",
+    q4:"¿Cómo funcionan los intereses?", a4:"Tú defines el porcentaje y el régimen: interés simple, interés compuesto o solo los intereses por mes (con el capital completo al final del plazo). La app calcula el valor de cada cuota y las fechas de vencimiento — el anticipo, si lo hay, se descuenta antes del cálculo.",
+    q5:"¿Puedo usarlo en otro país o idioma?", a5:"Sí. Fiadoka reconoce el país de tu dispositivo y ajusta automáticamente el idioma, la moneda y el formato de las fechas.",
+    q6:"¿Cómo cancelo el plan?", a6:"Desde Google Play, cuando quieras: abre la tienda, ve a Suscripciones, elige Fiadoka y cancela. El plan sigue activo hasta el fin del periodo ya pagado, y tus cuentas no se borran.",
+    legalPrivacy:"Política de Privacidad", legalTerms:"Términos de Uso",
+    devLine:"Desarrollado por <strong>MOY EMPREENDIMENTOS LTDA</strong> — Fiadoka es una aplicación de MOY.",
+    backLink:"← Volver al sitio",
+    privTitle:"Política de Privacidad", docUpdated:"Fiadoka · Última actualización: 27 de diciembre de 2026",
+    privIntro:"Fiadoka es una aplicación de control personal de cobros (ventas a plazos, fiado y préstamos), desarrollada por <strong>MOY EMPREENDIMENTOS LTDA</strong>. Esta política explica, de forma directa, qué datos trata la app y dónde quedan.",
+    privH1:"1. Los datos de tus cuentas quedan en tu dispositivo",
+    privP1:"Los clientes, cuentas, cuotas, montos y adjuntos que registras se guardan <strong>localmente, en tu celular</strong>. No recibimos, no leemos y no tenemos acceso a esa información en el uso normal de la app.",
+    privH2:"2. Copia de seguridad en la nube (opcional, plan Completo)",
+    privP2:"Si contratas el plan Completo y activas la copia de seguridad, una copia de tus datos se guarda en la nube, vinculada a tu cuenta, con la única finalidad de permitir la restauración en caso de cambio o pérdida del dispositivo. Puedes borrar la copia en cualquier momento dentro de la app.",
+    privH3:"3. Anuncios (plan Gratis)",
+    privP3:"En el plan gratuito, la app muestra una franja discreta de anuncios proporcionados por Google AdMob. Google puede recopilar identificadores del dispositivo para mostrar y medir anuncios, según la política de privacidad del propio Google. En los planes pagos, no se muestra ningún anuncio.",
+    privH4:"4. Compras y suscripciones",
+    privP4:"Las compras dentro de la app y las suscripciones son procesadas por <strong>Google Play</strong>. No tenemos acceso a los datos de tu tarjeta o medio de pago — quedan con Google.",
+    privH5:"5. Lo que la app no hace",
+    privL1:"No envía mensajes ni cobra a tus clientes — cualquier contacto lo haces tú, desde tus propias aplicaciones.",
+    privL2:"No vende ni comparte los datos de tus cuentas con terceros.",
+    privL3:"No accede a tu lista de contactos sin tu acción dentro de la app.",
+    privH6:"6. Tus derechos",
+    privP6:"Como los datos quedan en tu dispositivo, los controlas por completo: puedes editar, exportar o borrar todo en cualquier momento, y desinstalar la app elimina los datos locales. Para la copia en la nube, la eliminación puede hacerse en la propia app o pedirse por el correo de abajo.",
+    privH7:"7. Contacto", privP7a:"Dudas sobre privacidad: ",
+    termTitle:"Términos de Uso",
+    termIntro:"Resumen de los términos de Fiadoka, una aplicación de <strong>MOY EMPREENDIMENTOS LTDA</strong>. Al usar la app, aceptas lo siguiente.",
+    termH1:"1. Qué es Fiadoka",
+    termP1:"Una herramienta personal de control y organización de cobros: ventas a plazos, fiado y préstamos hechos por ti. Fiadoka <strong>no es</strong> una institución financiera, no presta dinero, no mueve valores y no cobra en nombre de nadie.",
+    termH2:"2. Tu responsabilidad",
+    termP2:"Las cuentas, montos, intereses y vencimientos registrados son tu responsabilidad. Los cálculos de la app siguen los porcentajes y condiciones que tú mismo defines; verifica los montos antes de usarlos en cualquier acuerdo.",
+    termH3:"3. Planes y pagos",
+    termL1:"<strong>Gratis:</strong> control completo, con una franja discreta de anuncios.",
+    termL2:"<strong>Sin anuncios:</strong> pago único que elimina los anuncios.",
+    termL3:"<strong>Completo:</strong> suscripción mensual con las funciones avanzadas (nube, PDF, PIN, recordatorios).",
+    termP3:"Los pagos y las cancelaciones se hacen desde Google Play, según las reglas de la tienda. El precio mostrado es el de la tienda de tu país.",
+    termH4:"4. Disponibilidad",
+    termP4:"Trabajamos para mantener la app funcionando y tus datos seguros en tu dispositivo, pero no garantizamos un funcionamiento ininterrumpido. Mantén activa la copia de seguridad (plan Completo) para proteger tu información en caso de pérdida del dispositivo.",
+    termH5:"5. Contacto"
+  },
+  'en': {
+    docTitle:"Fiadoka — Receivables & Credit",
+    metaDesc:"Track receivables from sales, store credit and loans: installments and interest. Your credit notebook on your phone.",
+    brandSub:"Receivables & credit",
+    navApp:"The app", navHow:"How it works", navPlans:"Plans", navHelp:"Help",
+    heroH1:"Fiadoka — <span class='gold'>Receivables</span> & Credit",
+    heroOfficial:"Track receivables from sales, store credit and loans: installments and interest.",
+    heroSupport:"Your paper credit notebook, now on your phone. Record who bought on credit, who borrowed money or who hired your service — and always know <strong>who owes you, how much and when it's due</strong>. No paper, no mental math.",
+    downloadPlay:"Get it on Google Play", appStoreSoon:"Coming soon to the App Store",
+    moySeal:"An app by <strong>MOY EMPREENDIMENTOS LTDA</strong>",
+    mockHello:"Good morning! Today's notebook",
+    lblTotal:"Total to receive", val6240:"US$ 6,240.00", lblDueToday:"Due today", val850:"US$ 850.00", lblOverdue:"Overdue", val440:"US$ 440.00",
+    itemCarlos:"Carlos — Fridge", inst3of10:"Installment 3 of 10", amt30629:"US$ 306.29", tagLateF:"Overdue",
+    itemAna:"Ana — Loan", inst2of6:"Installment 2 of 6", amt440:"US$ 440.00", tagDueToday:"Due today",
+    itemJoao:"João — Service", inst1of3:"Installment 1 of 3", amt500:"US$ 500.00", tagOnTime:"On time",
+    tabHome:"Home", tabClients:"Clients", tabCalendar:"Calendar", tabReports:"Reports",
+    videoH2:"See Fiadoka in action",
+    videoSub:"A quick tour of the app: add an account, follow the installments on the calendar and mark payments as received.",
+    videoBadge:"English",
+    videoCap:"Demo video with narration — the video's language follows the language chosen at the top.",
+    videoAria:"Fiadoka demo video",
+    tabsH2:"The app's tabs", tabsSub:"Everything you did in the paper notebook, organized into simple screens.",
+    scrSubHome:"Today's summary", lblToReceive:"To receive", val850s:"US$ 850", val440s:"US$ 440", amt440s:"US$ 440", tagTodayS:"Today", amt306s:"US$ 306",
+    tabHomeP:"The total to receive, what's due today and what's overdue — right there when you open the app.",
+    scrNewTitle:"New account", scrNewSub:"Loan · Sale · Service", lblClient:"Client",
+    chipLoan:"Loan", chipSale:"Sale on credit", chipService:"Service",
+    lblValue:"Amount", val3299:"US$ 3,299", lblInterest:"Interest", lblDown:"Down payment", val500s:"US$ 500", lblInst:"Installments", lblEachInst:"Each installment", ctaSave:"Save account",
+    tabNewP:"Add the sale, the credit purchase or the loan: the app calculates the installments and due dates.",
+    scrCalSub:"This month's due dates", calMonth:"January 2027",
+    dow0:"S", dow1:"M", dow2:"T", dow3:"W", dow4:"T", dow5:"F", dow6:"S",
+    calDay10:"Jan 10 — Ana", calDay13:"Jan 13 — Carlos", tagUpcoming:"Upcoming",
+    calLegend:"Marked days: this month's due dates, with overdue ones highlighted.",
+    tabCalP:"Every due date of the month at a glance — no payment slips through.",
+    scrRepSub:"Today · Week · Month · Custom range", lblReceived:"Received", val2180:"US$ 2,180", val6240s:"US$ 6,240",
+    lblByClient:"By client", val3062:"US$ 3,062", val2200:"US$ 2,200", val978:"US$ 978",
+    repOverdueT:"Overdue in the period", repOverdueS:"1 client · 1 installment", tagLateS:"Overdue",
+    tabRepP:"Received, to receive and overdue by period and by client — the snapshot of your month.",
+    featH2:"Made for people who sell and lend",
+    featSub:"Features designed for the routine of people who work with store credit, installment sales and person-to-person loans.",
+    f1t:"3 account types", f1p:"Loans, installment sales and services — each with its own way of splitting payments, all in one place.",
+    f2t:"Interest your way", f2p:"You set the rate: simple interest, compound interest, or interest-only each month with the full principal at the end of the term.",
+    f3t:"Attachments of any file", f3p:"Keep the contract, the promissory note, the receipt, a photo, an audio clip or a document right with the account.",
+    f4t:"Due-date reminders", f4p:"The app tells you what's due today, what's overdue and the week's summary. A reminder for you — never an automatic charge to your customer.",
+    f5t:"PDF receipt", f5p:"Got paid? Instantly generate a neat PDF receipt with your profile details and send it through your customer's WhatsApp.",
+    f6t:"In your language and currency", f6p:"The app detects your device's country and automatically adjusts the language, currency and date format.",
+    plansH2:"Simple plans, no fine print",
+    plansSub:"Start for free. When Fiadoka becomes part of your routine, pick the plan that fits you.",
+    planFree:"Free", priceFree:"US$ 0", freeDesc:"The full notebook, to organize everything without paying a thing.",
+    pf1:"Full control of accounts and installments", pf2:"Loans, installment sales and services", pf3:"Due-date calendar and reports", pf4:"With a small, discreet ad at the bottom of the screens",
+    planNoAds:"No ads", priceNoAds:"US$ 5.90", perOnce:"one-time payment", noAdsDesc:"Pay once, and the ad is gone for good.",
+    pn1:"Everything in the Free plan", pn2:"No ad banner on the screens", pn3:"No monthly fee: it's a single payment",
+    badgeComplete:"MOST COMPLETE", planComplete:"Complete", priceComplete:"US$ 12.90", perMonth:"/month",
+    completeDesc:"For those who make a living from receivables and want every convenience.",
+    pc1:"No ads", pc2:"Unlimited installments", pc3:"Unlimited attachments", pc4:"Backup & cloud", pc5:"PDF summary & receipt", pc6:"PIN lock", pc7:"WhatsApp reminder with a ready-made message", pc8:"Push reminders for due dates and overdue payments",
+    plansNote:"The plan price is the one shown in your country's store.",
+    faqH2:"Frequently asked questions", faqSubA:"Can't find your question? Write to ",
+    q1:"Does the app charge my customers?", a1:"No. Fiadoka is a personal tracker — it doesn't charge anyone and never sends anything on its own. If you want to remind a customer, you're the one who sends the message, from your own WhatsApp, with your own tap.",
+    q2:"Where is my data stored?", a2:"On your device. Your accounts, customers and attachments are stored on your phone. A cloud copy only exists if you subscribe to the Complete plan and turn on backup.",
+    q3:"I lost my phone — now what?", a3:"If you have the Complete plan with backup on, just install Fiadoka on the new device and restore: accounts, installments and attachments come back as they were. Without backup, the data stays only on the lost device.",
+    q4:"How does interest work?", a4:"You set the rate and the method: simple interest, compound interest, or interest-only per month (with the full principal at the end of the term). The app calculates each installment and the due dates — any down payment is deducted before the calculation.",
+    q5:"Can I use it in another country or language?", a5:"Yes. Fiadoka detects your device's country and automatically adjusts the language, currency and date format.",
+    q6:"How do I cancel my plan?", a6:"Through Google Play, anytime: open the store, go to Subscriptions, choose Fiadoka and cancel. The plan stays active until the end of the paid period, and your accounts are not deleted.",
+    legalPrivacy:"Privacy Policy", legalTerms:"Terms of Use",
+    devLine:"Developed by <strong>MOY EMPREENDIMENTOS LTDA</strong> — Fiadoka is an app by MOY.",
+    backLink:"← Back to the site",
+    privTitle:"Privacy Policy", docUpdated:"Fiadoka · Last updated: December 27, 2026",
+    privIntro:"Fiadoka is a personal receivables tracker (installment sales, store credit and loans), developed by <strong>MOY EMPREENDIMENTOS LTDA</strong>. This policy explains, plainly, what data the app handles and where it lives.",
+    privH1:"1. Your account data stays on your device",
+    privP1:"The customers, accounts, installments, amounts and attachments you record are stored <strong>locally, on your phone</strong>. We do not receive, read or have access to this information in the normal use of the app.",
+    privH2:"2. Cloud backup (optional, Complete plan)",
+    privP2:"If you subscribe to the Complete plan and turn on backup, a copy of your data is stored in the cloud, linked to your account, for the sole purpose of letting you restore it if you change or lose your device. You can delete the backup at any time inside the app.",
+    privH3:"3. Ads (Free plan)",
+    privP3:"On the free plan, the app shows a discreet ad banner provided by Google AdMob. Google may collect device identifiers to serve and measure ads, under Google's own privacy policy. On paid plans, no ads are shown.",
+    privH4:"4. Purchases and subscriptions",
+    privP4:"In-app purchases and subscriptions are processed by <strong>Google Play</strong>. We have no access to your card or payment details — they stay with Google.",
+    privH5:"5. What the app does not do",
+    privL1:"It does not send messages or charge your customers — any contact is made by you, from your own apps.",
+    privL2:"It does not sell or share your account data with third parties.",
+    privL3:"It does not access your contact list without your action inside the app.",
+    privH6:"6. Your rights",
+    privP6:"Since the data lives on your device, you are in full control: you can edit, export or delete everything at any time, and uninstalling the app removes the local data. For the cloud backup, deletion can be done in the app itself or requested through the email below.",
+    privH7:"7. Contact", privP7a:"Privacy questions: ",
+    termTitle:"Terms of Use",
+    termIntro:"A summary of Fiadoka's terms — an app by <strong>MOY EMPREENDIMENTOS LTDA</strong>. By using the app, you agree to the following.",
+    termH1:"1. What Fiadoka is",
+    termP1:"A personal tool to track and organize receivables: installment sales, store credit and loans you make. Fiadoka <strong>is not</strong> a financial institution, does not lend money, does not move funds and does not collect debts on anyone's behalf.",
+    termH2:"2. Your responsibility",
+    termP2:"The accounts, amounts, interest and due dates you record are your responsibility. The app's calculations follow the rates and conditions you set yourself; check the amounts before using them in any agreement.",
+    termH3:"3. Plans and payments",
+    termL1:"<strong>Free:</strong> full tracking, with a discreet ad banner.",
+    termL2:"<strong>No ads:</strong> a one-time payment that removes the ads.",
+    termL3:"<strong>Complete:</strong> a monthly subscription with the advanced features (cloud, PDF, PIN, reminders).",
+    termP3:"Payments and cancellations are handled through Google Play, under the store's rules. The price shown is the one for your country's store.",
+    termH4:"4. Availability",
+    termP4:"We work to keep the app running and your data safe on your device, but we do not guarantee uninterrupted operation. Keep backup on (Complete plan) to protect your information if you lose your device.",
+    termH5:"5. Contact"
+  }
+  };
+
+  function detectLang(){
+    var saved = null;
+    try { saved = localStorage.getItem('fiadoka-lang'); } catch(e){}
+    if (saved && I18N[saved]) return saved;
+    var tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e){}
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < list.length; i++){
+      var l = (list[i] || '').toLowerCase();
+      if (l.indexOf('pt') === 0){
+        if (l.indexOf('pt-pt') === 0 || tz === 'Europe/Lisbon') return 'pt-PT';
+        return 'pt-BR';
+      }
+      if (l.indexOf('es') === 0) return 'es';
+      if (l.indexOf('en') === 0) return 'en';
+    }
+    if (tz === 'Europe/Lisbon') return 'pt-PT';
+    if (tz === 'Europe/Madrid' || tz.indexOf('America/Mexico') === 0 || tz === 'America/Bogota' || tz === 'America/Lima' || tz === 'America/Santiago' || tz.indexOf('America/Argentina') === 0) return 'es';
+    return 'pt-BR';
+  }
+
+  function applyLang(lang, save){
+    if (!I18N[lang]) lang = 'pt-BR';
+    var d = I18N[lang];
+    document.documentElement.lang = lang;
+    document.title = d.docTitle;
+    var md = document.getElementById('metaDesc');
+    if (md) md.setAttribute('content', d.metaDesc);
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.getAttribute('data-i18n');
+      if (d[k] != null) el.textContent = d[k];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+      var k = el.getAttribute('data-i18n-html');
+      if (d[k] != null) el.innerHTML = d[k];
+    });
+    var sel = document.getElementById('langSelect');
+    if (sel) sel.value = lang;
+    var v = document.getElementById('demoVideo');
+    if (v && VIDEO[lang]){
+      if (v.getAttribute('src') !== VIDEO[lang].src){
+        var wasPlaying = !v.paused && !v.ended;
+        v.pause();
+        v.setAttribute('src', VIDEO[lang].src);
+        v.setAttribute('poster', VIDEO[lang].poster);
+        v.load();
+        if (wasPlaying){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+      }
+      v.setAttribute('aria-label', d.videoAria);
+    }
+    if (save){ try { localStorage.setItem('fiadoka-lang', lang); } catch(e){} }
+  }
+
+  var langSelect = document.getElementById('langSelect');
+  if (langSelect){
+    langSelect.addEventListener('change', function(){ applyLang(langSelect.value, true); });
+  }
+  applyLang(detectLang(), false);
+})();
+</script>
 </body>
 </html>
